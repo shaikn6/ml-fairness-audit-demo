@@ -235,7 +235,7 @@ def round3_markdown(r3, r2):
         for key, point in points.items() if key.startswith(("lr_eg_", "lr_egb_"))
     ]
     return "\n".join([
-        "### Round 3: in-sample optimism vs state shift, and a fresh 2019 test",
+        "### Round 3: dev-to-unused change vs state shift, and a fresh 2019 test",
         "",
         f"Round 3 used {rows['train']:,} training rows, {rows['dev']:,} dev rows, "
         f"{rows['unused']:,} unused 2018 rows and {rows['fresh2019']:,} fresh 2019 rows. "
@@ -258,6 +258,9 @@ def round3_markdown(r3, r2):
         "Settings are tuned on dev rows. Post-processing is also fitted on dev, "
         "so its dev scores are in-sample. Unused rows are out-of-sample rows from "
         "the same 40 states. The 2018 and 2019 columns cover the 10 held-out states. "
-        "The change from dev to unused shows in-sample optimism. The change from "
-        "unused to held-out states shows state shift and, for 2019, year shift.",
+        "The change from dev to unused mixes in-sample fitting with the dev rows being a "
+        "low-gap draw: models with nothing fitted on dev (unconstrained thresholds, "
+        "Reweighing) rise by a similar amount, so this change alone does not show "
+        "in-sample optimism. The change from unused to held-out states shows state "
+        "shift and, for 2019, year shift.",
     ])

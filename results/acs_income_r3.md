@@ -1,4 +1,4 @@
-### Round 3: in-sample optimism vs state shift, and a fresh 2019 test
+### Round 3: dev-to-unused change vs state shift, and a fresh 2019 test
 
 Round 3 used 200,000 training rows, 100,000 dev rows, 1,026,103 unused 2018 rows and 274,089 fresh 2019 rows. The refit reproduces the round-2 dev numbers exactly for 44 of 60 points; the other 16 (hgb_pp_eo0.0, hgb_pp_eo0.01, hgb_pp_eo0.02, lr_cr1.0, lr_pp_dp0.0, lr_pp_dp0.01, lr_pp_dp0.02, lr_pp_dp0.05, lr_pp_dp0.1, lr_pp_dp0.2, lr_pp_eo0.0, lr_pp_eo0.01, lr_pp_eo0.02, lr_pp_eo0.05, lr_pp_eo0.1, lr_pp_eo0.2) moved by at most 0.012 (most likely solver and linear-algebra numerics on a different CPU type), and every round-2 dev selection is unchanged.
 
@@ -42,4 +42,4 @@ Round 3 used 200,000 training rows, 100,000 dev rows, 1,026,103 unused 2018 rows
 | lr_eg_eo0.05 | eps 0.05 | 0.794 [0.792, 0.797] | 0.137 [0.118, 0.155] | 0.023 [0.017, 0.056] |
 | lr_eg_eo0.1 | eps 0.1 | 0.794 [0.792, 0.797] | 0.134 [0.117, 0.153] | 0.025 [0.017, 0.057] |
 
-Settings are tuned on dev rows. Post-processing is also fitted on dev, so its dev scores are in-sample. Unused rows are out-of-sample rows from the same 40 states. The 2018 and 2019 columns cover the 10 held-out states. The change from dev to unused shows in-sample optimism. The change from unused to held-out states shows state shift and, for 2019, year shift.
+Settings are tuned on dev rows. Post-processing is also fitted on dev, so its dev scores are in-sample. Unused rows are out-of-sample rows from the same 40 states. The 2018 and 2019 columns cover the 10 held-out states. The change from dev to unused mixes in-sample fitting with the dev rows being a low-gap draw: models with nothing fitted on dev (unconstrained thresholds, Reweighing) rise by a similar amount, so this change alone does not show in-sample optimism. The change from unused to held-out states shows state shift and, for 2019, year shift.
