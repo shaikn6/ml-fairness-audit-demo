@@ -1,0 +1,50 @@
+[
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "sex",
+  "mitigation": "none",
+  "wall_seconds": 0.15603332594037056
+ },
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "race",
+  "mitigation": "none",
+  "wall_seconds": 0.1761796420905739
+ },
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "sex \u00d7 race",
+  "mitigation": "none",
+  "wall_seconds": 0.32769401906989515
+ },
+ {
+  "dataset": "Synthetic loan data",
+  "attribute": "race",
+  "mitigation": "none",
+  "wall_seconds": 0.06789958500303328
+ },
+ {
+  "dataset": "Synthetic loan data",
+  "attribute": "gender",
+  "mitigation": "none",
+  "wall_seconds": 0.049665716011077166
+ },
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "sex",
+  "mitigation": "correlation_remover",
+  "wall_seconds": 0.3177036070264876
+ },
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "sex",
+  "mitigation": "threshold_optimizer",
+  "wall_seconds": 0.34099984681233764
+ },
+ {
+  "dataset": "UCI Adult Income (real)",
+  "attribute": "sex",
+  "mitigation": "reweighing",
+  "wall_seconds": 0.19084531185217202
+ }
+]

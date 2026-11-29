@@ -1,45 +1,49 @@
 """
 ML Fairness Audit — interactive demo.
 
-Wraps the REAL fairness-audit logic from
-the ml-fairness-audit project (the ``audit/`` package, vendored
-unmodified) in a Gradio UI. Computes genuine ECOA / Fair-Lending fairness
-metrics — Disparate Impact Ratio (4/5ths rule), Demographic Parity Difference,
-and Equalized Odds Difference — for a model's predictions across a protected
-attribute, then applies the project's regulatory thresholds to flag violations.
+The default input is the real UCI Adult dataset. Synthetic loan data and
+uploaded CSVs are also supported.
 
-Nothing is fabricated: every number comes from the vendored library running on
-real data (bundled synthetic loan dataset or an uploaded CSV).
+See audit/__init__.py for changes to the adapted metrics code.
 """
 
 from __future__ import annotations
 
-import gradio as gr
-import matplotlib
+import threading
+import time
+from pathlib import Path
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+import gradio as gr
 import numpy as np
 import pandas as pd
+from matplotlib.figure import Figure
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
-# ── Vendored REAL fairness logic ───────────────────────────────────────────
+from audit.acs_report import load as load_acs_result, report_markdown, round3_markdown, tradeoff_figure
 from audit.bias_detector import (
-    DIR_ECOA_THRESHOLD,
+    DIR_FOUR_FIFTHS_THRESHOLD,
     DPD_WARNING_THRESHOLD,
     EOD_WARNING_THRESHOLD,
+    MIN_LABEL_COUNT,
+    audit_predictions,
     findings_summary,
-    run_full_detection,
+    group_status,
+    passes,
 )
-from audit.data_generator import generate_dataset, get_feature_columns
-from audit.fairness_metrics import bootstrap_intervals, compute_all_metrics
+from audit.data_generator import generate_dataset
+from audit.fairlearn_compare import (
+    METRICS, bootstrap, comparison_markdown, run_comparison,
+)
 from audit.mitigation import MITIGATION_METHODS, mitigate_predictions
 from audit.real_data import (
     ADULT_LABEL_COL,
     INTERSECTION_COL,
     add_intersection,
+    holdout_split,
     load_adult,
+    scorecard_feature_columns,
 )
 
 # ── Theme ──────────────────────────────────────────────────────────────────
@@ -48,64 +52,33 @@ FAIL_COLOR = "#dc2626"
 REF_COLOR = "#94a3b8"
 WARN_COLOR = "#d97706"
 
-METRIC_RULES = {
-    "dir": lambda v: np.isnan(v) or v >= DIR_ECOA_THRESHOLD,
-    "dpd": lambda v: v <= DPD_WARNING_THRESHOLD,
-    "eod": lambda v: v <= EOD_WARNING_THRESHOLD,
-}
-
-
-def _passes(row) -> bool:
-    return all(METRIC_RULES[k](row[k]) for k in METRIC_RULES)
-
-
-def _status(group, row, findings) -> str:
-    """PASS, FAIL (breach whose 95% interval clears the threshold) or INCONCLUSIVE."""
-    if _passes(row):
-        return "PASS"
-    mine = [f for f in findings if f.group == str(group)]
-    return "FAIL" if any(f.extra.get("confirmed", True) for f in mine) else "INCONCLUSIVE"
+_passes = passes
+_status = group_status
+_split_indices = holdout_split
 
 
 def _train_and_predict(
     df: pd.DataFrame, label_col: str, attribute: str
-) -> tuple[np.ndarray, np.ndarray]:
-    """Fit a logistic-regression scorecard to produce genuine model predictions.
-
-    The model is trained on the data's own numeric features PLUS a one-hot
-    encoding of the protected attribute, so it learns the historical bias baked
-    into the decisions — exactly the disparate impact a fairness audit exists to
-    catch. The vendored fairness library then audits these real predictions.
-
-    Returns ``(predictions, X_num)``: the per-row predictions and the numeric
-    feature matrix (without the protected attribute), which the mitigation step
-    reuses so it operates on the same features the scorecard saw.
-    """
-    feature_cols = [
-        c for c in get_feature_columns() if c in df.columns and c != label_col
-    ]
-    if not feature_cols:
-        feature_cols = [
-            c for c in df.select_dtypes(include="number").columns if c != label_col
-        ]
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Fit on training rows and return all-row predictions, features and split."""
+    feature_cols = scorecard_feature_columns(df, label_col, attribute)
     if not feature_cols:
         raise ValueError("No numeric feature columns available to train a model.")
 
     X_num = df[feature_cols].to_numpy(dtype=float)
-    X_attr = pd.get_dummies(df[attribute].astype(str)).to_numpy(dtype=float)
-    X = np.hstack([X_num, X_attr])
     y = df[label_col].to_numpy(dtype=int)
-
-    X_tr, _, y_tr, _ = train_test_split(
-        X, y, test_size=0.2, random_state=42, stratify=y
-    )
-    model = LogisticRegression(max_iter=2000)
-    model.fit(X_tr, y_tr)
-    return model.predict(X).astype(int), X_num
+    sensitive = df[attribute].astype(str).to_numpy()
+    train_idx, test_idx = _split_indices(y, sensitive)
+    categories = np.unique(sensitive[train_idx])
+    onehot = pd.get_dummies(pd.Categorical(sensitive, categories=categories), dtype=float)
+    X = np.column_stack([X_num, onehot])
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+    model.fit(X[train_idx], y[train_idx])
+    return model.predict(X).astype(int), X_num, train_idx, test_idx
 
 
 def _ci(intervals, group, metric: str) -> str:
-    """Format a metric's 95% bootstrap CI as ``[lo, hi]`` when available."""
+    """Format a metric's bootstrap interval as ``[lo, hi]`` when available."""
     if intervals is None or group not in intervals.index:
         return ""
     lo, hi = intervals.loc[group, f"{metric}_lo"], intervals.loc[group, f"{metric}_hi"]
@@ -117,29 +90,18 @@ def _ci(intervals, group, metric: str) -> str:
 def _verdict_table(metrics_df: pd.DataFrame, findings, intervals=None) -> pd.DataFrame:
     rows = []
     for group, row in metrics_df.iterrows():
-        if row["is_reference"]:
-            rows.append(
-                {
-                    "Group": f"{group} (reference)",
-                    "N": int(row["n"]),
-                    "Approval Rate": f"{row['approval_rate']:.3f}",
-                    "Disparate Impact (95% CI)": "1.000",
-                    "Dem. Parity Diff (95% CI)": "0.000",
-                    "Equalized Odds Diff (95% CI)": "0.000",
-                    "Verdict": "BASELINE",
-                }
-            )
-            continue
-        verdict = _status(group, row, findings)
+        is_reference = row["is_reference"]
+        verdict = "BASELINE" if is_reference else _status(group, row, findings)
         dir_disp = "n/a" if np.isnan(row["dir"]) else f"{row['dir']:.3f}" + _ci(intervals, group, "dir")
         rows.append(
             {
-                "Group": str(group),
+                "Group": f"{group} (reference)" if is_reference else str(group),
                 "N": int(row["n"]),
+                "Positives": int(row["n_pos"]),
                 "Approval Rate": f"{row['approval_rate']:.3f}",
-                "Disparate Impact (95% CI)": dir_disp,
-                "Dem. Parity Diff (95% CI)": f"{row['dpd']:.3f}" + _ci(intervals, group, "dpd"),
-                "Equalized Odds Diff (95% CI)": f"{row['eod']:.3f}" + _ci(intervals, group, "eod"),
+                "Disparate impact vs largest group (CI)": dir_disp,
+                "Dem. parity diff vs largest group (CI)": f"{row['dpd']:.3f}" + _ci(intervals, group, "dpd"),
+                "Equalized odds diff vs largest group (CI)": f"{row['eod']:.3f}" + _ci(intervals, group, "eod"),
                 "Verdict": verdict,
             }
         )
@@ -157,17 +119,19 @@ def _bar_chart(metrics_df: pd.DataFrame, attribute: str, findings):
             status = _status(_, row, findings)
             colors.append({"PASS": PASS_COLOR, "FAIL": FAIL_COLOR}.get(status, WARN_COLOR))
 
-    fig, ax = plt.subplots(figsize=(7, 4.2), dpi=120)
+    # A standalone figure avoids pyplot's shared registry during cache warm-up.
+    fig = Figure(figsize=(7, 4.2), dpi=120)
+    ax = fig.subplots()
     bars = ax.bar(groups, rates, color=colors, edgecolor="white", linewidth=1.2)
     ref_rate = float(
         metrics_df.loc[metrics_df["is_reference"], "approval_rate"].iloc[0]
     )
     ax.axhline(
-        ref_rate * DIR_ECOA_THRESHOLD,
+        ref_rate * DIR_FOUR_FIFTHS_THRESHOLD,
         color=FAIL_COLOR,
         linestyle="--",
         linewidth=1.1,
-        label=f"4/5ths floor ({DIR_ECOA_THRESHOLD}× ref)",
+        label=f"4/5ths floor ({DIR_FOUR_FIFTHS_THRESHOLD}× ref)",
     )
     for bar, rate in zip(bars, rates):
         ax.text(
@@ -201,7 +165,7 @@ def _summary_markdown(findings, metrics_df, attribute: str) -> str:
     if n_fail:
         overall, color = "FAIL — potential disparate impact detected", FAIL_COLOR
     elif n_incl:
-        overall, color = "INCONCLUSIVE — threshold breached, but within sampling noise", WARN_COLOR
+        overall, color = "INCONCLUSIVE — threshold breached, but within sampling noise or too few rows to confirm", WARN_COLOR
     else:
         overall, color = "PASS — no threshold breaches", PASS_COLOR
 
@@ -212,7 +176,7 @@ def _summary_markdown(findings, metrics_df, attribute: str) -> str:
         f"groups failing: **{n_fail}**"
         + (f" &nbsp;|&nbsp; inconclusive: **{n_incl}**" if n_incl else ""),
         "",
-        f"**Findings** &nbsp; Critical (ECOA): **{counts['Critical']}** &nbsp;|&nbsp; "
+        f"**Findings** &nbsp; Critical (four-fifths rule): **{counts['Critical']}** &nbsp;|&nbsp; "
         f"High: **{counts['High']}**",
     ]
     if findings:
@@ -225,113 +189,109 @@ def _summary_markdown(findings, metrics_df, attribute: str) -> str:
     return "\n".join(lines)
 
 
-def _worst_metrics(metrics_df: pd.DataFrame) -> dict[str, float]:
-    """Worst non-reference value of each metric (lowest DIR, highest DPD/EOD)."""
-    nonref = metrics_df[~metrics_df["is_reference"]]
-    dirs = nonref["dir"].dropna()
-    return {
-        "dir": float(dirs.min()) if len(dirs) else float("nan"),
-        "dpd": float(nonref["dpd"].max()),
-        "eod": float(nonref["eod"].max()),
-    }
+def _mitigation_values(X_num, sensitive, y_true, y_pred_base, method, train_idx, test_idx) -> dict:
+    y_test, s_test, y_base = y_true[test_idx], sensitive[test_idx], y_pred_base[test_idx]
+    groups, codes = np.unique(s_test, return_inverse=True)
+    y_mit = mitigate_predictions(
+        X_num[train_idx], sensitive[train_idx], y_true[train_idx],
+        X_num[test_idx], s_test, method=method,
+    )
+    methods, differences = bootstrap(
+        y_test, {"before": y_base, "after": y_mit}, codes, len(groups),
+        n_boot=1000, seed=42, paired=[("after", "before")],
+    )
+    return {**methods, "difference": differences[("after", "before")], "n_test": len(test_idx)}
 
 
-def _mitigation_markdown(
-    X_num: np.ndarray,
-    sensitive: np.ndarray,
-    y_true: np.ndarray,
-    y_pred_base: np.ndarray,
-    method: str,
-) -> str:
-    """Apply a fairlearn mitigation and report the fairness gap before vs after.
+def _interval_cell(values) -> str:
+    if not np.all(np.isfinite(values)):
+        return "n/a"
+    point, lo, hi = values
+    return f"{point:.3f} [{lo:.3f}, {hi:.3f}]"
 
-    The measurement path is untouched: this re-audits mitigated predictions over
-    the same rows and shows the worst-group metrics and accuracy, before → after.
-    """
-    y_mit = mitigate_predictions(X_num, sensitive, y_true, method=method)
-    # Pin the reference group from the baseline so before and after are measured
-    # against the SAME group; mitigation shifts approval rates, so letting each
-    # call re-pick the max-approval reference would compare unlike baselines.
-    before_df = compute_all_metrics(y_true, y_pred_base, sensitive)
-    ref_group = before_df.index[before_df["is_reference"]][0]
-    before = _worst_metrics(before_df)
-    after = _worst_metrics(compute_all_metrics(y_true, y_mit, sensitive, reference_group=ref_group))
-    acc_before = float(np.mean(y_pred_base == y_true))
-    acc_after = float(np.mean(y_mit == y_true))
 
-    def cell(v: float) -> str:
-        return "n/a" if np.isnan(v) else f"{v:.3f}"
-
+def _mitigation_markdown(X_num, sensitive, y_true, y_pred_base, method, train_idx, test_idx) -> str:
+    try:
+        values = _mitigation_values(X_num, sensitive, y_true, y_pred_base, method, train_idx, test_idx)
+    except ValueError as exc:
+        return f"**Mitigation not applied:** {exc}"
     rows = [
-        ("Disparate Impact Ratio (worst group)", before["dir"], after["dir"], f"≥ {DIR_ECOA_THRESHOLD}"),
-        ("Demographic Parity Diff (worst group)", before["dpd"], after["dpd"], f"≤ {DPD_WARNING_THRESHOLD}"),
-        ("Equalized Odds Diff (worst group)", before["eod"], after["eod"], f"≤ {EOD_WARNING_THRESHOLD}"),
+        ("dir", "Min/max selection-rate ratio across groups", f"≥ {DIR_FOUR_FIFTHS_THRESHOLD}"),
+        ("dpd", "Demographic Parity Diff", f"≤ {DPD_WARNING_THRESHOLD}"),
+        ("eod", "Equalized Odds Diff", f"≤ {EOD_WARNING_THRESHOLD}"),
+        ("accuracy", "Model accuracy", "—"),
     ]
     lines = [
         f"### Mitigation applied: {MITIGATION_METHODS[method]}",
         "",
-        "| Metric | Before | After | Pass rule |",
-        "|---|---|---|---|",
+        "Values in brackets are 95% bootstrap intervals.",
+        "",
+        "| Metric | Before | After | After minus Before (paired) | Pass rule |",
+        "|---|---|---|---|---|",
     ]
-    for name, b, a, rule in rows:
-        lines.append(f"| {name} | {cell(b)} | {cell(a)} | {rule} |")
-    lines.append(f"| Model accuracy | {acc_before:.3f} | {acc_after:.3f} | — |")
+    for metric, name, rule in rows:
+        cells = [_interval_cell(values[key][metric]) for key in ("before", "after", "difference")]
+        lines.append("| " + " | ".join([name, *cells, rule]) + " |")
     lines += [
         "",
-        "_Before_ = the audited scorecard above. _After_ = the same data with the "
-        "chosen `fairlearn` mitigation applied, then re-audited. Lower DPD/EOD and a "
-        "DIR nearer 1.0 mean less disparate impact; any accuracy change is the trade-off.",
+        f"Before and After are both scored on the {values['n_test']:,} held-out rows.",
+        "Before uses the protected attribute as a model input. CorrelationRemover and "
+        "Reweighing fit the scorecard without it. ThresholdOptimizer also fits the scorecard "
+        "without it, but uses it at prediction time to pick a group-specific threshold.",
     ]
     return "\n".join(lines)
 
 
-def _benchmark_markdown(
-    X_num: np.ndarray,
-    sensitive: np.ndarray,
-    y_true: np.ndarray,
-    y_pred_base: np.ndarray,
-) -> str:
-    """Compare the baseline against every ``fairlearn`` mitigation in one table.
-
-    Each row re-audits a set of predictions over the same data and reports the
-    worst-group DIR/DPD/EOD plus model accuracy, so the accuracy-vs-fairness
-    trade-off of each method is visible side by side.
-    """
-    before_df = compute_all_metrics(y_true, y_pred_base, sensitive)
-    ref_group = before_df.index[before_df["is_reference"]][0]
-
-    def cell(v: float) -> str:
-        return "n/a" if np.isnan(v) else f"{v:.3f}"
-
-    def line(name: str, y_pred: np.ndarray) -> str:
-        m = _worst_metrics(compute_all_metrics(y_true, y_pred, sensitive, reference_group=ref_group))
-        acc = float(np.mean(y_pred == y_true))
-        return f"| {name} | {cell(m['dir'])} | {cell(m['dpd'])} | {cell(m['eod'])} | {acc:.3f} |"
-
-    rows = [line("Baseline (no mitigation)", y_pred_base)]
+def _benchmark_markdown(X_num, sensitive, y_true, y_pred_base, train_idx, test_idx, note="") -> str:
+    y_test, s_test, y_base = y_true[test_idx], sensitive[test_idx], y_pred_base[test_idx]
+    groups, codes = np.unique(s_test, return_inverse=True)
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+    model.fit(X_num[train_idx], y_true[train_idx])
+    predictions = {"baseline": y_base, "blind": model.predict(X_num[test_idx])}
+    labels = {"baseline": "Baseline scorecard (attribute as input)", "blind": "Attribute-blind LR"}
+    errors = {}
     for method, label in MITIGATION_METHODS.items():
         if method == "none":
             continue
-        y_mit = mitigate_predictions(X_num, sensitive, y_true, method=method)
-        rows.append(line(label, y_mit))
+        labels[method] = label
+        try:
+            predictions[method] = mitigate_predictions(
+                X_num[train_idx], sensitive[train_idx], y_true[train_idx],
+                X_num[test_idx], s_test, method=method,
+            )
+        except ValueError as exc:
+            errors[method] = str(exc).replace("|", r"\|").replace("\n", " ")
 
-    return "\n".join(
-        [
-            "### Mitigation benchmark — worst-group metrics, baseline vs every method",
-            "",
-            "| Method | Disparate Impact ↑ | Dem. Parity Diff ↓ | Equalized Odds Diff ↓ | Accuracy |",
-            "|---|---|---|---|---|",
-            *rows,
-            "",
-            f"Pass rules: DIR ≥ {DIR_ECOA_THRESHOLD}, DPD ≤ {DPD_WARNING_THRESHOLD}, "
-            f"EOD ≤ {EOD_WARNING_THRESHOLD}. ↑ = higher is fairer, ↓ = lower is fairer. "
-            "Each method is re-audited against the same reference group; the accuracy "
-            "column is the cost paid for the fairness gain.",
-        ]
-    )
+    intervals, _ = bootstrap(y_test, predictions, codes, len(groups), n_boot=1000, seed=42)
+
+    rows = []
+    for key, label in labels.items():
+        uses = "Yes" if key in ("baseline", "threshold_optimizer") else "No"
+        cells = [_interval_cell(intervals[key][metric]) for metric in METRICS] if key in intervals else ["n/a"] * 4
+        rows.append("| " + " | ".join([label, *cells, uses, errors.get(key, "")]) + " |")
+
+    lines = [
+        "### Mitigation benchmark (95% CIs)",
+        "",
+        "| Method | Accuracy | Disparate impact (min/max) | Dem. parity diff | Equalized odds diff | Uses attribute at predict | Note |",
+        "|---|---|---|---|---|---|---|",
+        *rows,
+        "",
+        f"Scored on all {len(test_idx):,} held-out rows (20% split, seed 42), with "
+        "1,000 shared bootstrap resamples (seed 42).",
+        f"Pass rules: DIR ≥ {DIR_FOUR_FIFTHS_THRESHOLD}, DPD ≤ {DPD_WARNING_THRESHOLD}, "
+        f"EOD ≤ {EOD_WARNING_THRESHOLD}.",
+        "Accuracy is the fraction correct. DIR is min/max group selection rate, DPD is max "
+        "minus min selection rate, and EOD is the larger of the group TPR and FPR ranges.",
+        "Intervals cover test-row sampling on one split; they do not cover refitting.",
+    ]
+    if note:
+        lines.extend(["", note])
+    return "\n".join(lines)
 
 
 def run_audit(df: pd.DataFrame, attribute: str, label_col: str, mitigation: str = "none"):
+    started = time.perf_counter()
     if attribute not in df.columns:
         raise gr.Error(f"Protected attribute '{attribute}' not found in data.")
     if label_col not in df.columns:
@@ -364,26 +324,47 @@ def run_audit(df: pd.DataFrame, attribute: str, label_col: str, mitigation: str 
         )
 
     y_true = df[label_col].to_numpy(dtype=int)
-    y_pred, X_num = _train_and_predict(df, label_col, attribute)
+    y_pred, X_num, train_idx, test_idx = _train_and_predict(df, label_col, attribute)
     sensitive = df[attribute].astype(str).to_numpy()
 
-    # ── Genuine fairness audit from the vendored library ──
-    metrics_df, findings = run_full_detection(
-        y_true, y_pred, sensitive, protected_attribute=attribute
-    )
-    # Surface the bootstrap CIs (same percentile bootstrap the findings use) so
-    # the headline metrics read as interval estimates, not bare point values.
-    ref_group = metrics_df.index[metrics_df["is_reference"]][0]
-    n_boot = 200 if len(y_true) <= 20_000 else 60
-    intervals = bootstrap_intervals(y_true, y_pred, sensitive, ref_group, n_boot=n_boot)
+    y_test, pred_test, s_test = y_true[test_idx], y_pred[test_idx], sensitive[test_idx]
+    metrics_df, intervals, findings = audit_predictions(y_test, pred_test, s_test, attribute)
 
     table = _verdict_table(metrics_df, findings, intervals)
     chart = _bar_chart(metrics_df, attribute, findings)
     summary = _summary_markdown(findings, metrics_df, attribute)
+    groups, codes = np.unique(s_test, return_inverse=True)
+    model_intervals, _ = bootstrap(
+        y_test, {"model": pred_test}, codes, len(groups), n_boot=1000, seed=42,
+    )
+    level, n_boot = intervals.attrs["level"], intervals.attrs["n_boot"]
+    n_comparisons = len(metrics_df) - 1
+    summary += (
+        f"\n\nScored on {len(test_idx):,} held-out rows (20% split never used to fit the scorecard). "
+        "The reference is the group with the most held-out rows. In earlier simulations, "
+        "using the group with the highest approval rate flagged unbiased data too often. "
+        "A ratio above 1.0 means the group is approved more often than the reference."
+        f"\n\nIntervals are {level:.1%} bootstrap intervals ({n_boot:,} draws), "
+        f"Bonferroni-corrected across {n_comparisons} non-reference "
+        f"{'group' if n_comparisons == 1 else 'groups'} for about 95% coverage across groups. "
+        "A FAIL requires the interval to clear the threshold. Equalized-odds breaches also "
+        f"need at least {MIN_LABEL_COUNT} rows of each label. Selection-rate breaches must also clear an "
+        "exact binomial bound on the group's selection rate. The Verdict calibration tab "
+        "shows how often the rule flags a disparity correctly and how often it flags one by mistake."
+        f"\n\n**Model min/max selection-rate ratio across all groups (95% interval)** "
+        f"{_interval_cell(model_intervals['model']['dir'])}. This is the definition used in "
+        "the Compare, Benchmark, mitigation and ACSIncome tables."
+    )
 
     mitigation_md = ""
     if mitigation and mitigation != "none":
-        mitigation_md = _mitigation_markdown(X_num, sensitive, y_true, y_pred, mitigation)
+        mitigation_md = _mitigation_markdown(
+            X_num, sensitive, y_true, y_pred, mitigation, train_idx, test_idx
+        )
+    summary += (
+        f"\n\n_Computed in {time.perf_counter() - started:.1f} s on this Space's CPU "
+        "(sample-dataset results are cached afterwards)._"
+    )
     return summary, table, chart, mitigation_md
 
 
@@ -393,6 +374,8 @@ def _sample_df() -> pd.DataFrame:
 
 # Dataset registry for the sample tab. Adult is the real-world default; the
 # synthetic loan set stays available (and is the offline fallback).
+APP_DIR = Path(__file__).resolve().parent
+SAMPLE_UPLOAD_CSV = str(APP_DIR / "data" / "sample_upload.csv")
 ADULT_DATASET = "UCI Adult Income (real)"
 SYNTHETIC_DATASET = "Synthetic loan data"
 DATASET_CHOICES = [ADULT_DATASET, SYNTHETIC_DATASET]
@@ -434,28 +417,34 @@ def _prepare_sample(dataset: str, attribute: str) -> tuple[pd.DataFrame, str, st
     return df, label_col, attribute, note
 
 
+_audit_cache = {}
+_audit_lock = threading.Lock()
+
+
 def audit_sample(dataset: str, attribute: str, mitigation: str = "none"):
+    key = (dataset, attribute, mitigation)
+    with _audit_lock:
+        cached = _audit_cache.get(key)
+    if cached is not None:
+        return cached
+
     df, label_col, attribute, note = _prepare_sample(dataset, attribute)
     summary, table, chart, mitigation_md = run_audit(
         df, attribute, label_col, mitigation=mitigation
     )
-    return summary + note, table, chart, mitigation_md
+    result = (summary + note, table, chart, mitigation_md)
+    with _audit_lock:
+        return _audit_cache.setdefault(key, result)
 
 
 def benchmark_sample(dataset: str, attribute: str):
     """Run the full mitigation benchmark on the chosen sample + attribute."""
-    df, label_col, attribute, _ = _prepare_sample(dataset, attribute)
-    # The benchmark trains a baseline plus every fairlearn mitigation; on the Space's
-    # 2-vCPU CPU the full 48k-row Adult set takes minutes, so the button looked dead.
-    # Cap to a stratified-enough random sample so it returns in seconds; the single
-    # "Run audit" path above still uses the full dataset.
-    if len(df) > 6000:
-        df = df.sample(n=6000, random_state=42).reset_index(drop=True)
+    df, label_col, attribute, load_note = _prepare_sample(dataset, attribute)
     try:
         y_true = df[label_col].to_numpy(dtype=int)
-        y_pred, X_num = _train_and_predict(df, label_col, attribute)
+        y_pred, X_num, train_idx, test_idx = _train_and_predict(df, label_col, attribute)
         sensitive = df[attribute].astype(str).to_numpy()
-        return _benchmark_markdown(X_num, sensitive, y_true, y_pred)
+        return _benchmark_markdown(X_num, sensitive, y_true, y_pred, train_idx, test_idx, load_note)
     except Exception as e:  # never leave the panel silently blank
         return f"**Benchmark failed:** {type(e).__name__}: {e}"
 
@@ -467,7 +456,7 @@ def _update_attrs(dataset: str):
 
 MAX_UPLOAD_ROWS = 100_000
 # A protected attribute is a handful of demographic groups. One-hot encoding it in
-# _train_and_predict builds an (nunique × nunique) matrix, so an ID-like column with
+# _train_and_predict builds a (rows × groups) matrix, so an ID-like column with
 # thousands of distinct values would exhaust memory and crash the worker; cap it.
 MAX_GROUPS = 50
 
@@ -479,7 +468,8 @@ def audit_upload(file, attribute: str, label_col: str, mitigation: str = "none")
     if file is None:
         raise gr.Error("Upload a CSV first, or use the bundled sample dataset.")
     try:
-        df = pd.read_csv(file.name)
+        path = getattr(file, "name", file)
+        df = pd.read_csv(path)
     except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as exc:
         raise gr.Error("Could not read this file as a CSV with a header row and data rows.") from exc
     if len(df) > MAX_UPLOAD_ROWS:
@@ -492,40 +482,65 @@ def audit_upload(file, attribute: str, label_col: str, mitigation: str = "none")
         )
     try:
         return run_audit(df, attribute, label_col, mitigation=mitigation)
+    except gr.Error:
+        raise
     except ValueError as exc:
-        # The label must be 0/1 and at least one other column must be numeric for the scorecard to train.
-        raise gr.Error(f"Could not audit this data: {exc}. The label column needs 0/1 values and the file needs numeric feature columns.") from exc
+        cause = str(exc).rstrip(".")
+        raise gr.Error(
+            f"Could not audit this data: {cause}. "
+            "Check that the label is binary and the features are numeric."
+        ) from exc
+
+
+_comparison_cache = {}
+_comparison_lock = threading.Lock()
+
+
+def compare_fairlearn(attribute):
+    if attribute not in ("sex", "race"):
+        raise gr.Error("Choose sex or race for the comparison.")
+    with _comparison_lock:
+        if attribute not in _comparison_cache:
+            result = run_comparison(load_adult(), attribute)
+            _comparison_cache[attribute] = (comparison_markdown(result), result)
+        return _comparison_cache[attribute]
 
 
 INTRO = """
 # ⚖️ ML Fairness Audit
 
-Runs the **genuine** fairness-audit engine from
-the `ml-fairness-audit` project
-(the `audit/` package, vendored unmodified) on real data. It fits a logistic
-scorecard, then measures bias across a protected attribute using three
-regulatory metrics and the project's ECOA / Fair-Lending thresholds:
+Fits a logistic scorecard and audits it with metrics code adapted from the
+`ml-fairness-audit` project. The changes to the adapted code are listed in `audit/__init__.py`.
+
+The scorecard is audited across a protected attribute using these metrics and
+thresholds.
 
 | Metric | Meaning | Pass rule |
 |---|---|---|
-| **Disparate Impact Ratio** | minority approval ÷ reference approval | ≥ 0.80 (EEOC 4/5ths rule) |
-| **Demographic Parity Diff** | gap in approval rate vs reference | ≤ 0.10 |
-| **Equalized Odds Diff** | gap in TPR/FPR vs reference | ≤ 0.10 |
+| **Disparate Impact Ratio** | group approval ÷ largest group's approval | ≥ 0.80 (four-fifths rule of thumb from the EEOC Uniform Guidelines. This is a screening signal and does not establish a legal finding.) |
+| **Demographic Parity Diff** | gap in approval rate vs the largest group | ≤ 0.10 |
+| **Equalized Odds Diff** | gap in true or false positive rates vs the largest group | ≤ 0.10 |
+
+The Compare, Benchmark, mitigation and ACSIncome tables divide the lowest group
+selection rate by the highest across all groups. The per-group ratio instead
+uses the largest group as its reference.
 
 The demo opens on the real **UCI Adult Income** dataset (48,842 US census
-records). A scorecard trained on it amplifies the data's own income gap: women
-and several racial groups fall far below the 4/5ths floor — a genuine disparate
-impact, not a synthetic one. Headline metrics carry **95% bootstrap confidence
-intervals**, so verdicts are interval estimates rather than point values.
+records). The main audit scores only the held-out 20% split and shows
+bootstrap confidence intervals corrected across groups.
 
-Pick a **Mitigation** method to go beyond measuring (fairness gap
-**before → after**, with the accuracy trade-off), or **Benchmark all
-mitigations** to compare the baseline against every `fairlearn` method at once.
+Pick a **Mitigation** method to see the fairness gap **before → after** with the
+accuracy trade-off. **Benchmark all mitigations** compares the baseline,
+attribute-blind scorecard and dropdown methods on all held-out rows with 95%
+confidence intervals. Reweighing is implemented in this Space. The other two
+dropdown methods use Fairlearn.
+The **Compare with Fairlearn** tab compares mitigations on held-out UCI Adult rows.
 """
 
 
 with gr.Blocks(
     title="ML Fairness Audit",
+    theme=gr.themes.Soft(primary_hue="indigo", secondary_hue="slate"),
 ) as demo:
     gr.Markdown(INTRO)
 
@@ -534,7 +549,8 @@ with gr.Blocks(
             "Audit a real, recognizable bias case: the **UCI Adult Income** "
             "dataset (48,842 US census records; predict income > $50K). Protected "
             "attributes are **sex** and **race**, with an intersectional "
-            "**sex × race** option. Switch to the synthetic loan data to compare."
+            "**sex × race** option. Switch to the synthetic loan data to compare. "
+            "The audit and benchmark score all held-out rows."
         )
         with gr.Row():
             sample_dataset = gr.Dropdown(
@@ -557,13 +573,33 @@ with gr.Blocks(
             )
         with gr.Row():
             sample_btn = gr.Button("Run audit", variant="primary")
-            bench_btn = gr.Button("Benchmark all mitigations")
+            bench_btn = gr.Button("Benchmark all mitigations (held-out rows, 95% CIs)")
         sample_dataset.change(_update_attrs, inputs=[sample_dataset], outputs=[sample_attr])
+
+        out_summary = gr.Markdown()
+        out_table = gr.Dataframe(label="Per-group fairness metrics & verdict", wrap=True)
+        out_chart = gr.Plot(label="Approval rate by group")
+        out_mitigation = gr.Markdown()
+        out_benchmark = gr.Markdown()
+        sample_btn.click(
+            audit_sample,
+            inputs=[sample_dataset, sample_attr, sample_mit],
+            outputs=[out_summary, out_table, out_chart, out_mitigation],
+            api_name="audit_sample",
+        )
+        bench_btn.click(
+            benchmark_sample,
+            inputs=[sample_dataset, sample_attr],
+            outputs=[out_benchmark],
+            api_name="benchmark_sample",
+        )
 
     with gr.Tab("Upload CSV"):
         gr.Markdown(
             "Upload a CSV with a binary label column (0/1), at least one numeric "
-            "feature column, and a categorical protected-attribute column."
+            "feature column, and a categorical protected-attribute column. "
+            "The bundled sample CSV has the same 4,000 synthetic loan applications (seed 42) "
+            "as the Sample tab, with bias planted on race."
         )
         up_file = gr.File(label="CSV file", file_types=[".csv"])
         with gr.Row():
@@ -575,44 +611,89 @@ with gr.Blocks(
             label="Mitigation (show before → after)",
         )
         up_btn = gr.Button("Run audit", variant="primary")
+        if Path(SAMPLE_UPLOAD_CSV).is_file():
+            gr.DownloadButton("Download sample CSV", value=SAMPLE_UPLOAD_CSV)
+            gr.Examples(
+                examples=[[SAMPLE_UPLOAD_CSV, "race", "loan_approved", "none"]],
+                inputs=[up_file, up_attr, up_label, up_mit],
+            )
 
-    gr.Markdown("## Results")
-    out_summary = gr.Markdown()
-    out_table = gr.Dataframe(label="Per-group fairness metrics & verdict", wrap=True)
-    out_chart = gr.Plot(label="Approval rate by group")
-    out_mitigation = gr.Markdown()
-    # Own panel for the mitigation benchmark so a still-running baseline audit
-    # (demo.load / Run audit, which write out_mitigation) can't overwrite it.
-    out_benchmark = gr.Markdown()
+        up_summary = gr.Markdown()
+        up_table = gr.Dataframe(label="Per-group fairness metrics & verdict", wrap=True)
+        up_chart = gr.Plot(label="Approval rate by group")
+        up_mitigation = gr.Markdown()
+        up_btn.click(
+            audit_upload,
+            inputs=[up_file, up_attr, up_label, up_mit],
+            outputs=[up_summary, up_table, up_chart, up_mitigation],
+            api_name="audit_upload",
+        )
 
-    sample_btn.click(
-        audit_sample,
-        inputs=[sample_dataset, sample_attr, sample_mit],
-        outputs=[out_summary, out_table, out_chart, out_mitigation],
-    )
-    bench_btn.click(
-        benchmark_sample,
-        inputs=[sample_dataset, sample_attr],
-        outputs=[out_benchmark],
-    )
-    up_btn.click(
-        audit_upload,
-        inputs=[up_file, up_attr, up_label, up_mit],
-        outputs=[out_summary, out_table, out_chart, out_mitigation],
-    )
+    with gr.Tab("Compare with Fairlearn"):
+        gr.Markdown(
+            "The two Space dropdown rows use Fairlearn's own classes. Reweighing is "
+            "the mitigation implemented in this Space. All methods are scored on "
+            "the same held-out UCI Adult rows."
+        )
+        compare_attr = gr.Dropdown(choices=["sex", "race"], value="sex", label="Protected attribute")
+        compare_btn = gr.Button("Run comparison")
+        compare_md = gr.Markdown()
+        compare_json = gr.JSON(label="Raw results")
+        compare_btn.click(
+            compare_fairlearn,
+            inputs=[compare_attr],
+            outputs=[compare_md, compare_json],
+            api_name="compare_fairlearn",
+        )
+        spread_path = APP_DIR / "results" / "comparison_seeds.md"
+        if spread_path.is_file():
+            gr.Markdown(
+                "### Spread over 5 train/test splits (precomputed by scripts/reproduce.py)\n\n"
+                + spread_path.read_text(encoding="utf-8")
+            )
+
+    with gr.Tab("Verdict calibration"):
+        gr.Markdown(
+            "These simulations measure how often the audit flags groups when the data "
+            "is within the thresholds and how often it detects a planted disparity. "
+            "The table compares the current verdict rule with earlier versions."
+        )
+        calibration_path = APP_DIR / "results" / "calibration.md"
+        if calibration_path.is_file():
+            gr.Markdown(calibration_path.read_text(encoding="utf-8"))
+
+    with gr.Tab("Fresh data: ACSIncome"):
+        acs_dir = APP_DIR / "results"
+        acs_result = load_acs_result(acs_dir / "acs_income.json")
+        if acs_result is None:
+            gr.Markdown("ACSIncome results are not available in this copy.")
+        else:
+            gr.Markdown("Compare accuracy and fairness on ACSIncome records from held-out states.")
+            gr.Plot(value=tradeoff_figure(acs_result))
+            acs_markdown = acs_dir / "acs_income.md"
+            if acs_markdown.is_file():
+                gr.Markdown(acs_markdown.read_text(encoding="utf-8"))
+            else:
+                gr.Markdown(report_markdown(acs_result, load_acs_result(acs_dir / "acs_cruz_hardt.json")))
+
+            round3 = load_acs_result(acs_dir / "acs_income_r3.json")
+            if round3 is not None:
+                gr.Markdown(round3_markdown(round3, acs_result))
 
     # Open directly on the default bias case (UCI Adult, sex) instead of a blank page.
     demo.load(
         audit_sample,
         inputs=[sample_dataset, sample_attr, sample_mit],
         outputs=[out_summary, out_table, out_chart, out_mitigation],
+        api_name=False,
     )
 
     gr.Markdown(
         "Source: the Files tab of this Space · "
-        "Metrics computed live, no fabricated values."
+        "Contact: github.com/shaikn6/ml-fairness-audit-demo · Metrics computed live, no fabricated values."
     )
 
 
 if __name__ == "__main__":
-    demo.launch(theme=gr.themes.Soft(primary_hue="indigo", secondary_hue="slate"))
+    threading.Thread(target=audit_sample, args=(ADULT_DATASET, "sex", "none"), daemon=True).start()
+    demo.launch()

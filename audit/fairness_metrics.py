@@ -1,10 +1,10 @@
 """
 Fairness metrics computation module.
 
-Implements three core fairness metrics required for ECOA / Fair Lending audits:
+Implements three common group-fairness metrics:
   - Demographic Parity Difference (DPD)
   - Equalized Odds Difference (EOD)
-  - Disparate Impact Ratio (DIR) — the ECOA 4/5ths rule threshold
+  - Disparate Impact Ratio (DIR), screened with the EEOC four-fifths rule of thumb
 """
 
 from __future__ import annotations
@@ -12,6 +12,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix
+
+from audit.fast_bootstrap import (
+    draw_counts, group_stats, joint_cells, percentile_interval, reference_metrics,
+)
 
 
 def _approval_rate(y_pred: np.ndarray) -> float:
@@ -112,8 +116,9 @@ def disparate_impact_ratio(
 
     DIR = P(ŷ=1 | A=minority) / P(ŷ=1 | A=majority)
 
-    ECOA / Fair Lending threshold: DIR < 0.8 constitutes a potential violation
-    (the "4/5ths rule" from EEOC Uniform Guidelines).
+    Screening threshold: DIR < 0.8 is flagged by the "four-fifths rule" of
+    thumb from the EEOC Uniform Guidelines (29 CFR 1607.4(D)); it is not a
+    legal test.
 
     Returns:
         Dict mapping each group to its DIR relative to the reference (majority) group.
@@ -164,7 +169,7 @@ def compute_all_metrics(
 
     # Compute approval rates
     approval_rates: dict[str, float] = {
-        g: round(_approval_rate(y_pred[sensitive == g]), 4) for g in groups
+        g: _approval_rate(y_pred[sensitive == g]) for g in groups
     }
 
     if reference_group is None:
@@ -182,7 +187,9 @@ def compute_all_metrics(
                 "group": g,
                 "is_reference": g == reference_group,
                 "n": n_group,
-                "approval_rate": approval_rates[g],
+                "n_pos": int(np.asarray(y_true)[sensitive == g].sum()),
+                "n_selected": int(y_pred[sensitive == g].sum()),
+                "approval_rate": round(approval_rates[g], 4),
                 "dpd": dpd[g],
                 "eod": eod[g],
                 "dir": dir_scores[g],
@@ -222,35 +229,36 @@ def bootstrap_intervals(
     y_true: np.ndarray | pd.Series,
     y_pred: np.ndarray | pd.Series,
     sensitive: np.ndarray | pd.Series,
-    reference_group: str,
-    n_boot: int = 200,
+    reference_group: str | None = None,
+    n_boot: int = 1000,
     seed: int = 0,
+    rule: str = "largest",
+    level: float = 0.95,
 ) -> pd.DataFrame:
-    """95% percentile bootstrap intervals for dir, dpd and eod, per group.
+    """Two-sided ``level`` (default 95%) row-bootstrap intervals for DIR, DPD and EOD for every group.
 
-    Rows are resampled with the reference group held fixed, so each interval
-    shows how much a metric moves from sampling noise alone. Columns are
-    ``<metric>_lo`` and ``<metric>_hi``.
+    Each draw re-chooses its reference by ``rule`` ("largest": most rows;
+    "highest_rate": highest selection rate) unless a group name is supplied.
+    The reference group is included, with columns ``<metric>_lo`` and
+    ``<metric>_hi`` for every metric.
     """
-    y_true = np.asarray(y_true)
-    y_pred = np.asarray(y_pred)
-    sensitive = np.asarray(sensitive)
-    rng = np.random.default_rng(seed)
-    draws: dict[str, dict[str, list[float]]] = {}
-    for _ in range(n_boot):
-        idx = rng.integers(0, len(y_true), len(y_true))
-        if reference_group not in set(sensitive[idx]):
-            continue
-        m = compute_all_metrics(y_true[idx], y_pred[idx], sensitive[idx], reference_group)
-        for g, row in m.iterrows():
-            for k in ("dir", "dpd", "eod"):
-                draws.setdefault(g, {}).setdefault(k, []).append(row[k])
-    rows = {}
-    for g, ks in draws.items():
-        out = {}
-        for k, v in ks.items():
-            lo, hi = np.nanpercentile(v, [2.5, 97.5]) if not np.all(np.isnan(v)) else (np.nan, np.nan)
-            out[f"{k}_lo"], out[f"{k}_hi"] = float(lo), float(hi)
-        rows[g] = out
-    return pd.DataFrame.from_dict(rows, orient="index")
+    groups, codes = np.unique(sensitive, return_inverse=True)
+    reference_code = None
+    if reference_group is not None:
+        matches = np.flatnonzero(groups == reference_group)
+        if not matches.size:
+            raise ValueError(f"Unknown reference group {reference_group!r}")
+        reference_code = matches[0]
+    cells, n_cells, decode = joint_cells(y_true, {"model": y_pred}, codes, len(groups))
+    counts, _ = draw_counts(cells, n_cells, n_boot, seed)
+    draws = reference_metrics(group_stats(counts, decode, "model"), reference_code, rule)
+    columns = {}
+    for metric, values in draws.items():
+        columns[f"{metric}_lo"], columns[f"{metric}_hi"] = percentile_interval(values, level=level)
+    return pd.DataFrame(columns, index=groups)
 
+
+def largest_group(sensitive) -> str:
+    """The group with the most rows (first in sorted order on a tie)."""
+    groups, counts = np.unique(np.asarray(sensitive), return_counts=True)
+    return groups[int(np.argmax(counts))]

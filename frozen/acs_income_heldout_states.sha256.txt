@@ -1,0 +1,21 @@
+# ACSIncome held-out-states evaluation set. Frozen at 2026-11-25T05:13:59Z (UTC), before any model was fitted or scored on it.
+# Built by scripts/acs_build.py (pins: scripts/requirements-acs.txt) from ACS PUMS 2018 1-Year person files via folktables 0.0.12.
+# Rows: 1,604,975 in the four largest RAC1P groups (White, Black, Asian, Other); 59,525 rows of other race codes dropped.
+# Held-out test states (rule: numpy default_rng(20261125).choice(sorted 50 states, 10, replace=False)):
+#   AL CO FL IA ID IN LA NV SC VT  -> 270,277 test rows
+# Train / dev: from the other 40 states (Puerto Rico excluded); ids sorted, default_rng(0).permutation;
+#   first 100,000 rows dev, next 200,000 rows train.
+# Grids (fixed now): global thresholds 0.30..0.70 step 0.05; CorrelationRemover alpha 0.25/0.5/0.75/1.0;
+#   ExponentiatedGradient (LR, DP and EO) eps 0.01/0.02/0.05/0.1; error-parity relaxed post-processing (DP and EO,
+#   fitted on dev) tolerance 0/0.01/0.02/0.05/0.1/0.2; Fairlearn ThresholdOptimizer strict DP and EO fitted on dev;
+#   Reweighing at threshold 0.5. Base models: LogisticRegression(max_iter=1000) on scaled numeric + one-hot
+#   (min_frequency 200) categoricals, HistGradientBoostingClassifier(random_state=0) on raw codes.
+# Operating-point rule (dev rows only): per method family and base model, the most accurate dev point with
+#   dev equalized-odds difference <= 0.05 (and separately dev demographic-parity difference <= 0.05).
+# The test states are scored once per final method by scripts/acs_eval.py --mode test.
+# Files (sha256  name, bytes):
+b38eea8c84eb267e46a34a9fbf85b1656da7c23df4df059c3f470a2771af9841  acs_income_2018.csv.gz
+6ccdec4a888867013fd9606795d21d55e276c3d2faf7d71a5a2d4bc4c989be4a  split_ids_dev.txt
+247a6048bdca7ed81ccc2629906b22f27515eed1b01975070a064a1189f44895  split_ids_train.txt
+a845e144333f84980d12cce4f5c177876f6522af42e7391ca6c0ed81ebdaaf7e  split_ids_test.txt
+# bytes: acs_income_2018.csv.gz 18720237; split_ids_dev.txt 1900059; split_ids_train.txt 3800121; split_ids_test.txt 5135336

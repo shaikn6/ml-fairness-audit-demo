@@ -1,0 +1,16 @@
+Note added 2026-11-25 (round 3) about acs_income_heldout_states.sha256.txt. That file is unchanged.
+
+Its first line says the set was frozen "before any model was fitted or scored on it". The freeze file was
+committed together with the results, so the Space history cannot prove that order. What can be checked:
+
+- The data and split-id files were uploaded to the private dataset 9mark9/push10-scratch
+  (folder ml-fairness-audit-demo/acs) in hub commit 583d65529d72 at 2026-11-25T05:13:20Z.
+- The first model fit (dev-only run, HF job 6b066ea31460ffe1d5e9cfe8) was created at 05:14:11Z, and the single
+  test-state scoring (HF job 6b067cfc1460ffe1d5e9ee76) at 06:15:25Z.
+- The hosted files match the sha256 lines of the freeze file (scripts/acs_verify.py, HF job run in round 3:
+  "VERIFY OK split_ids_dev.txt / split_ids_test.txt / split_ids_train.txt").
+
+So the rows and the split were fixed before any model saw them. The grids and the dev-only selection rule
+written in the header cannot be dated the same way; treat that part of the claim as unproven.
+Round-3 freezes (calibration_round3.sha256.txt, acs_round3.sha256.txt) were uploaded to the hub before their
+runs, and each records the hub commit.

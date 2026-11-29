@@ -1,0 +1,23 @@
+# ACSIncome round-3 evaluation sets. Written at 2026-11-25T16:21:59Z (UTC), before any model was scored on them.
+# Built by scripts/acs_round3_sets.py (pins: scripts/requirements-acs.txt); no model was fitted in that job.
+# unused: 2018 rows of the 40 non-test states (PR excluded) in neither train nor dev ids: 1,026,103 rows.
+#   Purpose: separate in-sample optimism from the state shift. A report row, never used to choose anything.
+# fresh2019: ACS PUMS 2019 1-Year rows from the 10 held-out states (AL CO FL IA ID IN LA NV SC VT): 274,089 rows,
+#   groups {'White': 229513, 'Black': 30291, 'Asian': 7852, 'Other': 6433}, positives 97,970. RELP is recoded from RELSHIPP (2019 variable change).
+#   This is the new held-out test: scored once, by the run below, for every method.
+# Run (once): python scripts/acs_eval.py --mode r3 --data <acs> --r3-data <acs_r3>. It refits every method on the
+#   same 200,000 train rows, adds the ExponentiatedGradient difference_bound sweep 0.01/0.02/0.05/0.1 (eps 0.01),
+#   picks operating points on dev rows only (most accurate dev point with dev EOD <= 0.05, and separately DPD <= 0.05,
+#   per method family and base model; unchanged from round 2), and never loads the 2018 test ids.
+# The 2018 test states stay used up: their numbers are reported unchanged and the new sweep is not scored on them.
+# Files (sha256  name):
+e07ffc5736cfb3cfc238f0dcd7466d5d5baa5f1570f0e8cd2885079a399c290a  split_ids_unused.txt
+493113dfb5a995f154e03b173c113a0a545d0e04c0ac6c4e333fac565535a3ec  acs_income_2019_heldout.csv.gz
+ff69a62c2ef74e2f63107bfad5706e41eb4cfea5ae29fe54b201c1486a8a7c14  split_ids_fresh2019.txt
+# Scoring code and inputs (sha256  path):
+0360450ce5ccf955ee90ed0ac8bacf9e53d2853b2a410f1be17acb3f07f1605e  scripts/acs_eval.py
+3c2e431b3bd8397705834be7caf761a7260b69f755bbce9a4f113e20eb53d259  audit/mitigation.py
+f4ebb2f205271e6feb4df0430300cbb7c4ce6d7d6a0c79843e409e91250b404e  results/acs_income.json
+# bytes: split_ids_unused.txt 19496587; acs_income_2019_heldout.csv.gz 3241817; split_ids_fresh2019.txt 5207793
+# HUB_PROOF uploaded to 9mark9/push10-scratch (dataset) ml-fairness-audit-demo/frozen/acs_round3.sha256.txt
+# HUB_PROOF commit 916bac7be359105ca1fd5f645fe7b77f62bfd957 at 2026-11-25T16:22:00+00:00 (hub time); uploaded bytes are this file without the HUB_PROOF lines, sha256 d8b420d11a9b0e593e010d137c5a6ebdb6d79c1d4c2dc8ade213ad4389445f8b
