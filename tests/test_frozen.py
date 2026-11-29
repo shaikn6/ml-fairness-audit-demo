@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "frozen"
 FILE_HASH = re.compile(rb"([0-9a-fA-F]{64})  (.+)")
 HUB_PROOF = b"# HUB_PROOF"
+# Lint-only edits after a freeze are recorded with their new hashes in a dated note.
+LINT_NOTE = FROZEN / "2026-11-29_lint_edits_note.txt"
+LINT_EDITED = {path: digest for digest, path in re.findall(
+    r"^([0-9a-f]{64})  (\S+)$", LINT_NOTE.read_text(encoding="utf-8"), flags=re.M)}
 
 
 def _file_hashes(lines):
@@ -26,7 +30,8 @@ def test_frozen_repository_files_and_hub_proofs():
         lines = manifest.read_bytes().splitlines(keepends=True)
         for digest, path in _file_hashes(lines):
             if "/" in path:
-                assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+                actual = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+                assert actual in (digest, LINT_EDITED.get(path)), path
         proofs = [line for line in lines if line.startswith(HUB_PROOF)]
         if proofs:
             payload = b"".join(line for line in lines if not line.startswith(HUB_PROOF))

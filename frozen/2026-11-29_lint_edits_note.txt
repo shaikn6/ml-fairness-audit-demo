@@ -3,3 +3,13 @@ No behaviour change is intended: renamed variables (l -> lab/ln), lambdas writte
 Earlier freeze files are not edited; hashes in them describe the files at freeze time. Current manifests, where the repo has them, were updated.
 The Space's tests were re-run after these edits on the Space's pinned library versions.
 Files changed: audit/mitigation.py (reweighing_weights now returns a writable array), 7 scripts (noqa on imports placed after the path setup), tests/test_real_data.py (unused import).
+
+# CURRENT HASHES of frozen files changed by lint-only edits (the old freeze files are not edited).
+# A test accepts such a file only if its hash is the freeze record's hash or the hash on a line below.
+# Format: sha256, two spaces, path.
+# audit/mitigation.py: reweighing_weights now returns a writable copy (to_numpy(copy=True)); the values are identical, newer pandas returns a read-only view that scikit-learn rejects
+# scripts/simulate_calibration.py: one noqa comment on an import placed after the path setup
+b789562d13fb0adef94c2a32dc83d7396b1dd9077afe7f8c0d4f6b5356d5d283  audit/mitigation.py
+fa81b0bc2ffe473a83a867b06c50d5641f747f33a7b922222b1fc3a8ade10dff  scripts/simulate_calibration.py
+
+# ---- upload record: the lines above were committed to 9mark9/push10-scratch (ml-fairness-audit-demo/2026-11-29_lint_edits_note.txt) as commit e064ae6b67277a523fe1d8123fb2d34198ae6d2d at 2026-11-29T05:19:45Z, before the tests were changed to read them.
