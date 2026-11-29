@@ -1,0 +1,3636 @@
+[
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.5,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7300,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.996,
+    "lo": 0.9897602795701941,
+    "hi": 0.9984434370321067,
+    "count": 996
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004,
+    "lo": 0.0015565629678934295,
+    "hi": 0.010239720429805971,
+    "count": 4
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 996,
+   "dpd": 775,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.5,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7300,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.996,
+    "lo": 0.9897602795701941,
+    "hi": 0.9984434370321067,
+    "count": 996
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004,
+    "lo": 0.0015565629678934295,
+    "hi": 0.010239720429805971,
+    "count": 4
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 996,
+   "dpd": 775,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.5,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7300,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.996,
+    "lo": 0.9897602795701941,
+    "hi": 0.9984434370321067,
+    "count": 996
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004,
+    "lo": 0.0015565629678934295,
+    "hi": 0.010239720429805971,
+    "count": 4
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 996,
+   "dpd": 772,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.5,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7300,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.996,
+    "lo": 0.9897602795701941,
+    "hi": 0.9984434370321067,
+    "count": 996
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004,
+    "lo": 0.0015565629678934295,
+    "hi": 0.010239720429805971,
+    "count": 4
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 996,
+   "dpd": 772,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.6,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7301,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.881,
+    "lo": 0.8594587714640507,
+    "hi": 0.8996251318131199,
+    "count": 881
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.119,
+    "lo": 0.10037486818688018,
+    "hi": 0.14054122853594941,
+    "count": 119
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 881,
+   "dpd": 177,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.6,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7301,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.881,
+    "lo": 0.8594587714640507,
+    "hi": 0.8996251318131199,
+    "count": 881
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.119,
+    "lo": 0.10037486818688018,
+    "hi": 0.14054122853594941,
+    "count": 119
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 881,
+   "dpd": 177,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.6,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7301,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.881,
+    "lo": 0.8594587714640507,
+    "hi": 0.8996251318131199,
+    "count": 881
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.119,
+    "lo": 0.10037486818688018,
+    "hi": 0.14054122853594941,
+    "count": 119
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 881,
+   "dpd": 184,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.6,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7301,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail": {
+   "rate": 0.881,
+   "lo": 0.8594587714640507,
+   "hi": 0.8996251318131199,
+   "count": 881
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.881,
+    "lo": 0.8594587714640507,
+    "hi": 0.8996251318131199,
+    "count": 881
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive": {
+   "rate": 0.119,
+   "lo": 0.10037486818688018,
+   "hi": 0.14054122853594941,
+   "count": 119
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.119,
+    "lo": 0.10037486818688018,
+    "hi": 0.14054122853594941,
+    "count": 119
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 881,
+   "dpd": 184,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.7,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7302,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.307,
+   "lo": 0.2791952556296626,
+   "hi": 0.33628192722468425,
+   "count": 307
+  },
+  "group_fail": {
+   "rate": 0.307,
+   "lo": 0.2791952556296626,
+   "hi": 0.33628192722468425,
+   "count": 307
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.307,
+    "lo": 0.2791952556296626,
+    "hi": 0.33628192722468425,
+    "count": 307
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.643,
+   "lo": 0.6128087342717188,
+   "hi": 0.6720967727325735,
+   "count": 643
+  },
+  "group_inconclusive": {
+   "rate": 0.643,
+   "lo": 0.6128087342717188,
+   "hi": 0.6720967727325735,
+   "count": 643
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.643,
+    "lo": 0.6128087342717188,
+    "hi": 0.6720967727325735,
+    "count": 643
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 307,
+   "dpd": 14,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.7,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7302,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.307,
+   "lo": 0.2791952556296626,
+   "hi": 0.33628192722468425,
+   "count": 307
+  },
+  "group_fail": {
+   "rate": 0.307,
+   "lo": 0.2791952556296626,
+   "hi": 0.33628192722468425,
+   "count": 307
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.307,
+    "lo": 0.2791952556296626,
+    "hi": 0.33628192722468425,
+    "count": 307
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.643,
+   "lo": 0.6128087342717188,
+   "hi": 0.6720967727325735,
+   "count": 643
+  },
+  "group_inconclusive": {
+   "rate": 0.643,
+   "lo": 0.6128087342717188,
+   "hi": 0.6720967727325735,
+   "count": 643
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.643,
+    "lo": 0.6128087342717188,
+    "hi": 0.6720967727325735,
+    "count": 643
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 307,
+   "dpd": 14,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.7,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7302,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.319,
+   "lo": 0.29085118095956225,
+   "hi": 0.34853415632871115,
+   "count": 319
+  },
+  "group_fail": {
+   "rate": 0.319,
+   "lo": 0.29085118095956225,
+   "hi": 0.34853415632871115,
+   "count": 319
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.319,
+    "lo": 0.29085118095956225,
+    "hi": 0.34853415632871115,
+    "count": 319
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.631,
+   "lo": 0.6006439854406335,
+   "hi": 0.6603533671297322,
+   "count": 631
+  },
+  "group_inconclusive": {
+   "rate": 0.631,
+   "lo": 0.6006439854406335,
+   "hi": 0.6603533671297322,
+   "count": 631
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.631,
+    "lo": 0.6006439854406335,
+    "hi": 0.6603533671297322,
+    "count": 631
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 319,
+   "dpd": 13,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.7,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7302,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.319,
+   "lo": 0.29085118095956225,
+   "hi": 0.34853415632871115,
+   "count": 319
+  },
+  "group_fail": {
+   "rate": 0.319,
+   "lo": 0.29085118095956225,
+   "hi": 0.34853415632871115,
+   "count": 319
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.319,
+    "lo": 0.29085118095956225,
+    "hi": 0.34853415632871115,
+    "count": 319
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.631,
+   "lo": 0.6006439854406335,
+   "hi": 0.6603533671297322,
+   "count": 631
+  },
+  "group_inconclusive": {
+   "rate": 0.631,
+   "lo": 0.6006439854406335,
+   "hi": 0.6603533671297322,
+   "count": 631
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.631,
+    "lo": 0.6006439854406335,
+    "hi": 0.6603533671297322,
+    "count": 631
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 319,
+   "dpd": 13,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.8,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7303,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.029,
+    "lo": 0.02026631563648779,
+    "hi": 0.04133862283189209,
+    "count": 29
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.503,
+    "lo": 0.4720581081153037,
+    "hi": 0.533918930493178,
+    "count": 503
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 29,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.8,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7303,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.029,
+    "lo": 0.02026631563648779,
+    "hi": 0.04133862283189209,
+    "count": 29
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.503,
+    "lo": 0.4720581081153037,
+    "hi": 0.533918930493178,
+    "count": 503
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 29,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.8,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7303,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.029,
+    "lo": 0.02026631563648779,
+    "hi": 0.04133862283189209,
+    "count": 29
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.503,
+    "lo": 0.4720581081153037,
+    "hi": 0.533918930493178,
+    "count": 503
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 29,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.8,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7303,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail": {
+   "rate": 0.029,
+   "lo": 0.02026631563648779,
+   "hi": 0.04133862283189209,
+   "count": 29
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.029,
+    "lo": 0.02026631563648779,
+    "hi": 0.04133862283189209,
+    "count": 29
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive": {
+   "rate": 0.503,
+   "lo": 0.4720581081153037,
+   "hi": 0.533918930493178,
+   "count": 503
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.503,
+    "lo": 0.4720581081153037,
+    "hi": 0.533918930493178,
+    "count": 503
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 29,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.9,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7304,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.097,
+    "lo": 0.08016887955855043,
+    "hi": 0.11691560070208037,
+    "count": 97
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.9,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7304,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.097,
+    "lo": 0.08016887955855043,
+    "hi": 0.11691560070208037,
+    "count": 97
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.9,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7304,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.097,
+    "lo": 0.08016887955855043,
+    "hi": 0.11691560070208037,
+    "count": 97
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 0.9,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7304,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive": {
+   "rate": 0.097,
+   "lo": 0.08016887955855043,
+   "hi": 0.11691560070208037,
+   "count": 97
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.097,
+    "lo": 0.08016887955855043,
+    "hi": 0.11691560070208037,
+    "count": 97
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 1.0,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7305,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.011,
+    "lo": 0.006153110089114165,
+    "hi": 0.01958959672837577,
+    "count": 11
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7305,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.011,
+    "lo": 0.006153110089114165,
+    "hi": 0.01958959672837577,
+    "count": 11
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7305,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.011,
+    "lo": 0.006153110089114165,
+    "hi": 0.01958959672837577,
+    "count": 11
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "two groups (2,000 + 500 rows)",
+  "true_di": 1.0,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7305,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.003826898586390522,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive": {
+   "rate": 0.011,
+   "lo": 0.006153110089114165,
+   "hi": 0.01958959672837577,
+   "count": 11
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.011,
+    "lo": 0.006153110089114165,
+    "hi": 0.01958959672837577,
+    "count": 11
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.5,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7306,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.3332222222222222,
+   "lo": 0.3235566913559626,
+   "hi": 0.34303006867766567,
+   "count": 2999
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9963333333333333,
+    "lo": 0.9934457968383202,
+    "hi": 0.9979513527317504,
+    "count": 2989
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.005,
+    "lo": 0.0027181513013266943,
+    "hi": 0.009179795123181112,
+    "count": 10
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6637777777777778,
+   "lo": 0.6539495172987763,
+   "hi": 0.6734662826415515,
+   "count": 5974
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0036666666666666666,
+    "lo": 0.0020486472682496883,
+    "hi": 0.006554203161679772,
+    "count": 11
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.995,
+    "lo": 0.990820204876819,
+    "hi": 0.9972818486986733,
+    "count": 1990
+   },
+   "groups under 100 rows": {
+    "rate": 0.99325,
+    "lo": 0.9901966710584399,
+    "hi": 0.9953568033847048,
+    "count": 3973
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 2999,
+   "dpd": 2580,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.5,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7306,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.6757777777777778,
+   "lo": 0.6660338469188068,
+   "hi": 0.685371713125697,
+   "count": 6082
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9993333333333333,
+    "lo": 0.9975723154564593,
+    "hi": 0.9998171607396225,
+    "count": 2998
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.7785,
+    "lo": 0.7597762912939947,
+    "hi": 0.7961558742025197,
+    "count": 1557
+   },
+   "groups under 100 rows": {
+    "rate": 0.38175,
+    "lo": 0.3668146692161007,
+    "hi": 0.3969122474531301,
+    "count": 1527
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.985,
+   "lo": 0.9753988052083976,
+   "hi": 0.9908891031628037,
+   "count": 985
+  },
+  "group_inconclusive": {
+   "rate": 0.32122222222222224,
+   "lo": 0.3116530536559505,
+   "hi": 0.33094394627350193,
+   "count": 2891
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0006666666666666666,
+    "lo": 0.0001828392603776389,
+    "hi": 0.0024276845435406507,
+    "count": 2
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.2215,
+    "lo": 0.20384412579748046,
+    "hi": 0.2402237087060053,
+    "count": 443
+   },
+   "groups under 100 rows": {
+    "rate": 0.6115,
+    "lo": 0.5962949190089111,
+    "hi": 0.6264911172818353,
+    "count": 2446
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 6082,
+   "dpd": 4097,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.5,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7306,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.5137777777777778,
+   "lo": 0.5034479163687353,
+   "hi": 0.5240958822693926,
+   "count": 4624
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9873333333333333,
+    "lo": 0.9826625433625962,
+    "hi": 0.9907576263294409,
+    "count": 2962
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.5345,
+    "lo": 0.5125934856942053,
+    "hi": 0.5562742331913594,
+    "count": 1069
+   },
+   "groups under 100 rows": {
+    "rate": 0.14825,
+    "lo": 0.1375752708512271,
+    "hi": 0.15959972228536448,
+    "count": 593
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.4832222222222222,
+   "lo": 0.47290729125091474,
+   "hi": 0.49355147008491324,
+   "count": 4349
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.012666666666666666,
+    "lo": 0.009242373670559195,
+    "hi": 0.017337456637403784,
+    "count": 38
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.4655,
+    "lo": 0.44372576680864073,
+    "hi": 0.48740651430579474,
+    "count": 931
+   },
+   "groups under 100 rows": {
+    "rate": 0.845,
+    "lo": 0.8334539331868239,
+    "hi": 0.8558840266365616,
+    "count": 3380
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 4624,
+   "dpd": 2587,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.5,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7306,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.44522222222222224,
+   "lo": 0.43497983119292255,
+   "hi": 0.4555113564796816,
+   "count": 4007
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9843333333333333,
+    "lo": 0.9792299717981959,
+    "hi": 0.98819787126783,
+    "count": 2953
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.4245,
+    "lo": 0.4030028316295046,
+    "hi": 0.4462866531281728,
+    "count": 849
+   },
+   "groups under 100 rows": {
+    "rate": 0.05125,
+    "lo": 0.04483669787036166,
+    "hi": 0.05852443409849544,
+    "count": 205
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.5517777777777778,
+   "lo": 0.5414832855460755,
+   "hi": 0.5620280867552764,
+   "count": 4966
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.015666666666666666,
+    "lo": 0.011802128732170014,
+    "hi": 0.02077002820180414,
+    "count": 47
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.5755,
+    "lo": 0.5537133468718272,
+    "hi": 0.5969971683704953,
+    "count": 1151
+   },
+   "groups under 100 rows": {
+    "rate": 0.942,
+    "lo": 0.9343231923738188,
+    "hi": 0.9488286286173012,
+    "count": 3768
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 4007,
+   "dpd": 2234,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.6,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7307,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.3442222222222222,
+   "lo": 0.3344745996357741,
+   "hi": 0.3541027738266822,
+   "count": 3098
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9266666666666666,
+    "lo": 0.9167825992680391,
+    "hi": 0.935459409764661,
+    "count": 2780
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.159,
+    "lo": 0.14362930511117922,
+    "hi": 0.1756781690923706,
+    "count": 318
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6353333333333333,
+   "lo": 0.6253330292678165,
+   "hi": 0.6452181541292792,
+   "count": 5718
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.07333333333333333,
+    "lo": 0.064540590235339,
+    "hi": 0.08321740073196103,
+    "count": 220
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.8235,
+    "lo": 0.8061755207229879,
+    "hi": 0.8395841041894803,
+    "count": 1647
+   },
+   "groups under 100 rows": {
+    "rate": 0.96275,
+    "lo": 0.956423283137331,
+    "hi": 0.9681887194953404,
+    "count": 3851
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 3095,
+   "dpd": 966,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.6,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7307,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.5064444444444445,
+   "lo": 0.4961146493114938,
+   "hi": 0.5167687403740823,
+   "count": 4558
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.9266666666666666,
+    "lo": 0.9167825992680391,
+    "hi": 0.935459409764661,
+    "count": 2780
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.4575,
+    "lo": 0.43576810441990776,
+    "hi": 0.47939485057613584,
+    "count": 915
+   },
+   "groups under 100 rows": {
+    "rate": 0.21575,
+    "lo": 0.20327832096778117,
+    "hi": 0.228767142569038,
+    "count": 863
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.4731111111111111,
+   "lo": 0.46280961936767634,
+   "hi": 0.48343554780629966,
+   "count": 4258
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.07333333333333333,
+    "lo": 0.064540590235339,
+    "hi": 0.08321740073196103,
+    "count": 220
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.525,
+    "lo": 0.5030869514631245,
+    "hi": 0.5468171926568498,
+    "count": 1050
+   },
+   "groups under 100 rows": {
+    "rate": 0.747,
+    "lo": 0.7332949365908934,
+    "hi": 0.7602310810217914,
+    "count": 2988
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 4555,
+   "dpd": 1512,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.6,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7307,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.3318888888888889,
+   "lo": 0.32223371088250086,
+   "hi": 0.3416875202506635,
+   "count": 2987
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.7693333333333333,
+    "lo": 0.753920012160689,
+    "hi": 0.7840577560412028,
+    "count": 2308
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.2055,
+    "lo": 0.1883635721088936,
+    "hi": 0.22376561015780855,
+    "count": 411
+   },
+   "groups under 100 rows": {
+    "rate": 0.067,
+    "lo": 0.059659774746175426,
+    "hi": 0.07517113364940145,
+    "count": 268
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6476666666666666,
+   "lo": 0.637736242261368,
+   "hi": 0.6574710834650196,
+   "count": 5829
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.23066666666666666,
+    "lo": 0.21594224395879721,
+    "hi": 0.24607998783931093,
+    "count": 692
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.777,
+    "lo": 0.7582353935260097,
+    "hi": 0.7947025233233062,
+    "count": 1554
+   },
+   "groups under 100 rows": {
+    "rate": 0.89575,
+    "lo": 0.8858970532790736,
+    "hi": 0.9048435194748535,
+    "count": 3583
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 2987,
+   "dpd": 467,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.6,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7307,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_fail": {
+   "rate": 0.2866666666666667,
+   "lo": 0.2774165964928728,
+   "hi": 0.2960987794328876,
+   "count": 2580
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.7446666666666667,
+    "lo": 0.7287568132969864,
+    "hi": 0.7599507137577026,
+    "count": 2234
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.1395,
+    "lo": 0.1250053392036245,
+    "hi": 0.15537690258634534,
+    "count": 279
+   },
+   "groups under 100 rows": {
+    "rate": 0.01675,
+    "lo": 0.013211536127173705,
+    "hi": 0.02121579985934484,
+    "count": 67
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6928888888888889,
+   "lo": 0.6832777970828968,
+   "hi": 0.7023353838508949,
+   "count": 6236
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.25533333333333336,
+    "lo": 0.24004928624229746,
+    "hi": 0.2712431867030138,
+    "count": 766
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.843,
+    "lo": 0.8263998808237136,
+    "hi": 0.8582849765023344,
+    "count": 1686
+   },
+   "groups under 100 rows": {
+    "rate": 0.946,
+    "lo": 0.9385580065403595,
+    "hi": 0.9525861386226259,
+    "count": 3784
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 2580,
+   "dpd": 356,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.7,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7308,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.952,
+   "lo": 0.9369335997915913,
+   "hi": 0.9636068838863117,
+   "count": 952
+  },
+  "group_fail": {
+   "rate": 0.1968888888888889,
+   "lo": 0.1888034641391878,
+   "hi": 0.2052329658219968,
+   "count": 1772
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.5253333333333333,
+    "lo": 0.5074430456565359,
+    "hi": 0.5431588236297807,
+    "count": 1576
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.098,
+    "lo": 0.08572999582397371,
+    "hi": 0.11181136672683871,
+    "count": 196
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.7084444444444444,
+   "lo": 0.6989674633175534,
+   "hi": 0.7177435547883181,
+   "count": 6376
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.43133333333333335,
+    "lo": 0.4137095305552856,
+    "hi": 0.44913277111601435,
+    "count": 1294
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.782,
+    "lo": 0.7633730570759818,
+    "hi": 0.7995456885973289,
+    "count": 1564
+   },
+   "groups under 100 rows": {
+    "rate": 0.8795,
+    "lo": 0.8690453933631633,
+    "hi": 0.8892263624425606,
+    "count": 3518
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 1770,
+   "dpd": 36,
+   "eod": 3
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.7,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7308,
+  "n_boot": 1000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.965,
+   "lo": 0.9517130967996695,
+   "hi": 0.9747278875149873,
+   "count": 965
+  },
+  "group_fail": {
+   "rate": 0.25655555555555554,
+   "lo": 0.24763777554569005,
+   "hi": 0.26568107271125835,
+   "count": 2309
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.5253333333333333,
+    "lo": 0.5074430456565359,
+    "hi": 0.5431588236297807,
+    "count": 1576
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.164,
+    "lo": 0.14841888040129414,
+    "hi": 0.1808694226262506,
+    "count": 328
+   },
+   "groups under 100 rows": {
+    "rate": 0.10125,
+    "lo": 0.0922807247300871,
+    "hi": 0.11098445938708677,
+    "count": 405
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6487777777777778,
+   "lo": 0.6388540000060329,
+   "hi": 0.658574599804075,
+   "count": 5839
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.43133333333333335,
+    "lo": 0.4137095305552856,
+    "hi": 0.44913277111601435,
+    "count": 1294
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.716,
+    "lo": 0.6958373371309746,
+    "hi": 0.7353344680656037,
+    "count": 1432
+   },
+   "groups under 100 rows": {
+    "rate": 0.77825,
+    "lo": 0.7651123165119502,
+    "hi": 0.7908537336934325,
+    "count": 3113
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 2307,
+   "dpd": 195,
+   "eod": 3
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.7,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7308,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.737,
+   "lo": 0.7088424436928642,
+   "hi": 0.7633436063771868,
+   "count": 737
+  },
+  "group_fail": {
+   "rate": 0.11477777777777778,
+   "lo": 0.10835597446728909,
+   "hi": 0.12152830070698764,
+   "count": 1033
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.287,
+    "lo": 0.2710929145761377,
+    "hi": 0.30345189497706915,
+    "count": 861
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0405,
+    "lo": 0.03270481486601491,
+    "hi": 0.050057016208856484,
+    "count": 81
+   },
+   "groups under 100 rows": {
+    "rate": 0.02275,
+    "lo": 0.01856665819284425,
+    "hi": 0.027849164051472305,
+    "count": 91
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.7905555555555556,
+   "lo": 0.7820255745230782,
+   "hi": 0.7988375983697014,
+   "count": 7115
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.6696666666666666,
+    "lo": 0.6526283931829258,
+    "hi": 0.6862709682214838,
+    "count": 2009
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.8395,
+    "lo": 0.8227638792727449,
+    "hi": 0.854934397876507,
+    "count": 1679
+   },
+   "groups under 100 rows": {
+    "rate": 0.85675,
+    "lo": 0.8455507532520884,
+    "hi": 0.8672646588261516,
+    "count": 3427
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 1033,
+   "dpd": 27,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.7,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7308,
+  "n_boot": 4000,
+  "breach": true,
+  "any_fail": {
+   "rate": 0.706,
+   "lo": 0.6770168391561994,
+   "hi": 0.7334064786262077,
+   "count": 706
+  },
+  "group_fail": {
+   "rate": 0.09755555555555556,
+   "lo": 0.09159601710366788,
+   "hi": 0.10385850977294889,
+   "count": 878
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.2743333333333333,
+    "lo": 0.2586632759067622,
+    "hi": 0.29058059900328637,
+    "count": 823
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0185,
+    "lo": 0.013451271532792346,
+    "hi": 0.025394912716501614,
+    "count": 37
+   },
+   "groups under 100 rows": {
+    "rate": 0.0045,
+    "lo": 0.002848393258225555,
+    "hi": 0.007102449951955386,
+    "count": 18
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.8077777777777778,
+   "lo": 0.7995060481320266,
+   "hi": 0.8157868730584128,
+   "count": 7270
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.6823333333333333,
+    "lo": 0.6654489968078692,
+    "hi": 0.6987512992396987,
+    "count": 2047
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.8615,
+    "lo": 0.8456667354281623,
+    "hi": 0.8759471885466671,
+    "count": 1723
+   },
+   "groups under 100 rows": {
+    "rate": 0.875,
+    "lo": 0.8643897115668175,
+    "hi": 0.884890679545558,
+    "count": 3500
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 878,
+   "dpd": 4,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.8,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7309,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.124,
+   "lo": 0.10499965005666721,
+   "hi": 0.14587817768029848,
+   "count": 124
+  },
+  "group_fail": {
+   "rate": 0.014222222222222223,
+   "lo": 0.011974950164876853,
+   "hi": 0.016884020432740062,
+   "count": 128
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.028666666666666667,
+    "lo": 0.023271614976449202,
+    "hi": 0.03526729067024003,
+    "count": 86
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.021,
+    "lo": 0.015573435706452522,
+    "hi": 0.028263162954838873,
+    "count": 42
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6292222222222222,
+   "lo": 0.6191899114901701,
+   "hi": 0.6391442644464657,
+   "count": 5663
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.478,
+    "lo": 0.4601646051936298,
+    "hi": 0.49589166621562164,
+    "count": 1434
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.5865,
+    "lo": 0.5647711791180852,
+    "hi": 0.6078971595370262,
+    "count": 1173
+   },
+   "groups under 100 rows": {
+    "rate": 0.764,
+    "lo": 0.7505913954489332,
+    "hi": 0.7769019998941793,
+    "count": 3056
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 127,
+   "dpd": 1,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.8,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7309,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.306,
+   "lo": 0.278224938136047,
+   "hi": 0.33525989851547255,
+   "count": 306
+  },
+  "group_fail": {
+   "rate": 0.03877777777777778,
+   "lo": 0.03498180013627925,
+   "hi": 0.04296732771154962,
+   "count": 349
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.028666666666666667,
+    "lo": 0.023271614976449202,
+    "hi": 0.03526729067024003,
+    "count": 86
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.041,
+    "lo": 0.033153361352687295,
+    "hi": 0.050606552604583584,
+    "count": 82
+   },
+   "groups under 100 rows": {
+    "rate": 0.04525,
+    "lo": 0.03923324697729106,
+    "hi": 0.05213939873376803,
+    "count": 181
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6046666666666667,
+   "lo": 0.5945228290503116,
+   "hi": 0.6147211896361123,
+   "count": 5442
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.478,
+    "lo": 0.4601646051936298,
+    "hi": 0.49589166621562164,
+    "count": 1434
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.5665,
+    "lo": 0.5446741781008965,
+    "hi": 0.5880708452582354,
+    "count": 1133
+   },
+   "groups under 100 rows": {
+    "rate": 0.71875,
+    "lo": 0.7046116850498098,
+    "hi": 0.7324685430990759,
+    "count": 2875
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 348,
+   "dpd": 66,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.8,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7309,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.055,
+   "lo": 0.04249722594783333,
+   "hi": 0.07090871379405425,
+   "count": 55
+  },
+  "group_fail": {
+   "rate": 0.006222222222222222,
+   "lo": 0.004795017752663144,
+   "hi": 0.00807077944216978,
+   "count": 56
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004666666666666667,
+    "lo": 0.002781888045452732,
+    "hi": 0.007818404593147123,
+    "count": 14
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0045,
+    "lo": 0.002369253608610716,
+    "hi": 0.008530609933497604,
+    "count": 9
+   },
+   "groups under 100 rows": {
+    "rate": 0.00825,
+    "lo": 0.005880519154274474,
+    "hi": 0.011563127967030224,
+    "count": 33
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6372222222222222,
+   "lo": 0.6272321599788522,
+   "hi": 0.6470951893605676,
+   "count": 5735
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.502,
+    "lo": 0.4841167596948285,
+    "hi": 0.5198781247225123,
+    "count": 1506
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.603,
+    "lo": 0.5813787255739067,
+    "hi": 0.6242263482003876,
+    "count": 1206
+   },
+   "groups under 100 rows": {
+    "rate": 0.75575,
+    "lo": 0.7421940080859288,
+    "hi": 0.7688152186527113,
+    "count": 3023
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 56,
+   "dpd": 8,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.8,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7309,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.02,
+   "lo": 0.012983581129037627,
+   "hi": 0.03069024151389728,
+   "count": 20
+  },
+  "group_fail": {
+   "rate": 0.0022222222222222222,
+   "lo": 0.0014390460687355821,
+   "hi": 0.0034301644247053515,
+   "count": 20
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.003,
+    "lo": 0.0015791144978060884,
+    "hi": 0.00569210779300978,
+    "count": 9
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0025,
+    "lo": 0.0010682929691057186,
+    "hi": 0.005839239043404651,
+    "count": 5
+   },
+   "groups under 100 rows": {
+    "rate": 0.0015,
+    "lo": 0.0006876297196592976,
+    "hi": 0.0032689703616226393,
+    "count": 6
+   }
+  },
+  "any_inconclusive": {
+   "rate": 1.0,
+   "lo": 0.9961731014136095,
+   "hi": 1.0,
+   "count": 1000
+  },
+  "group_inconclusive": {
+   "rate": 0.6412222222222222,
+   "lo": 0.631254396179115,
+   "hi": 0.6510695398616968,
+   "count": 5771
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.5036666666666667,
+    "lo": 0.4857816321915757,
+    "hi": 0.5215423225735493,
+    "count": 1511
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.605,
+    "lo": 0.583393476673113,
+    "hi": 0.6262039286307792,
+    "count": 1210
+   },
+   "groups under 100 rows": {
+    "rate": 0.7625,
+    "lo": 0.7490640935913087,
+    "hi": 0.7754321801873543,
+    "count": 3050
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 20,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.9,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7310,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.009,
+   "lo": 0.004742006589011481,
+   "hi": 0.017016007822824013,
+   "count": 9
+  },
+  "group_fail": {
+   "rate": 0.001,
+   "lo": 0.0005261993309819855,
+   "hi": 0.00189960967036695,
+   "count": 9
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0045,
+    "lo": 0.002369253608610716,
+    "hi": 0.008530609933497604,
+    "count": 9
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.992,
+   "lo": 0.9842934787948114,
+   "hi": 0.9959408529961804,
+   "count": 992
+  },
+  "group_inconclusive": {
+   "rate": 0.3728888888888889,
+   "lo": 0.3629543867808826,
+   "hi": 0.38293185804154967,
+   "count": 3356
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.05633333333333333,
+    "lo": 0.04863587748348586,
+    "hi": 0.0651655959364175,
+    "count": 169
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.3095,
+    "lo": 0.28962070295309034,
+    "hi": 0.33010971885270507,
+    "count": 619
+   },
+   "groups under 100 rows": {
+    "rate": 0.642,
+    "lo": 0.6270131221666317,
+    "hi": 0.6567143859345879,
+    "count": 2568
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 6,
+   "dpd": 0,
+   "eod": 3
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.9,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7310,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.074,
+   "lo": 0.05935475135620055,
+   "hi": 0.09190576623940419,
+   "count": 74
+  },
+  "group_fail": {
+   "rate": 0.008222222222222223,
+   "lo": 0.0065550014025907615,
+   "hi": 0.010309089142938163,
+   "count": 74
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.005,
+    "lo": 0.0027181513013266943,
+    "hi": 0.009179795123181112,
+    "count": 10
+   },
+   "groups under 100 rows": {
+    "rate": 0.016,
+    "lo": 0.012550095122778809,
+    "hi": 0.02037868008151499,
+    "count": 64
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.992,
+   "lo": 0.9842934787948114,
+   "hi": 0.9959408529961804,
+   "count": 992
+  },
+  "group_inconclusive": {
+   "rate": 0.36566666666666664,
+   "lo": 0.3557756372941652,
+   "hi": 0.375672325984087,
+   "count": 3291
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.05633333333333333,
+    "lo": 0.04863587748348586,
+    "hi": 0.0651655959364175,
+    "count": 169
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.309,
+    "lo": 0.2891306780414581,
+    "hi": 0.3296016608819379,
+    "count": 618
+   },
+   "groups under 100 rows": {
+    "rate": 0.626,
+    "lo": 0.6108907247501184,
+    "hi": 0.6408674866636398,
+    "count": 2504
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 71,
+   "dpd": 15,
+   "eod": 3
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.9,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7310,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.009,
+   "lo": 0.004742006589011481,
+   "hi": 0.017016007822824013,
+   "count": 9
+  },
+  "group_fail": {
+   "rate": 0.001,
+   "lo": 0.0005261993309819855,
+   "hi": 0.00189960967036695,
+   "count": 9
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0019171176005129348,
+    "count": 0
+   },
+   "groups under 100 rows": {
+    "rate": 0.00225,
+    "lo": 0.001184190535558859,
+    "hi": 0.004270970327947828,
+    "count": 9
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.992,
+   "lo": 0.9842934787948114,
+   "hi": 0.9959408529961804,
+   "count": 992
+  },
+  "group_inconclusive": {
+   "rate": 0.3728888888888889,
+   "lo": 0.3629543867808826,
+   "hi": 0.38293185804154967,
+   "count": 3356
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.05633333333333333,
+    "lo": 0.04863587748348586,
+    "hi": 0.0651655959364175,
+    "count": 169
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.314,
+    "lo": 0.2940321662515379,
+    "hi": 0.33468100149585295,
+    "count": 628
+   },
+   "groups under 100 rows": {
+    "rate": 0.63975,
+    "lo": 0.6247448358092375,
+    "hi": 0.654486989945308,
+    "count": 2559
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 9,
+   "dpd": 3,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 0.9,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7310,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.003,
+   "lo": 0.0010207654054443255,
+   "hi": 0.008783171789427854,
+   "count": 3
+  },
+  "group_fail": {
+   "rate": 0.0003333333333333333,
+   "lo": 0.0001133676917253909,
+   "hi": 0.0009796768593915458,
+   "count": 3
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0019171176005129348,
+    "count": 0
+   },
+   "groups under 100 rows": {
+    "rate": 0.00075,
+    "lo": 0.0002550951115929764,
+    "hi": 0.0022029441874642083,
+    "count": 3
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.992,
+   "lo": 0.9842934787948114,
+   "hi": 0.9959408529961804,
+   "count": 992
+  },
+  "group_inconclusive": {
+   "rate": 0.37355555555555553,
+   "lo": 0.3636171610445379,
+   "hi": 0.38360184822812626,
+   "count": 3362
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.05633333333333333,
+    "lo": 0.04863587748348586,
+    "hi": 0.0651655959364175,
+    "count": 169
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.314,
+    "lo": 0.2940321662515379,
+    "hi": 0.33468100149585295,
+    "count": 628
+   },
+   "groups under 100 rows": {
+    "rate": 0.64125,
+    "lo": 0.6262569872973603,
+    "hi": 0.6559719600216344,
+    "count": 2565
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 3,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 1.0,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7311,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.004,
+   "lo": 0.0015565629678934295,
+   "hi": 0.010239720429805971,
+   "count": 4
+  },
+  "group_fail": {
+   "rate": 0.00044444444444444447,
+   "lo": 0.00017284611596500072,
+   "hi": 0.0011423258435239356,
+   "count": 4
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.002,
+    "lo": 0.0007780147254709095,
+    "hi": 0.005131434404639974,
+    "count": 4
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.977,
+   "lo": 0.9657233030515149,
+   "hi": 0.9846258356970685,
+   "count": 977
+  },
+  "group_inconclusive": {
+   "rate": 0.2871111111111111,
+   "lo": 0.2778565279195677,
+   "hi": 0.29654735763968065,
+   "count": 2584
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004666666666666667,
+    "lo": 0.002781888045452732,
+    "hi": 0.007818404593147123,
+    "count": 14
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.1675,
+    "lo": 0.15177478902984282,
+    "hi": 0.1845000941744983,
+    "count": 335
+   },
+   "groups under 100 rows": {
+    "rate": 0.55875,
+    "lo": 0.543313087517827,
+    "hi": 0.5740741737564451,
+    "count": 2235
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7311,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.023,
+   "lo": 0.015374164302931469,
+   "hi": 0.0342766969484851,
+   "count": 23
+  },
+  "group_fail": {
+   "rate": 0.0025555555555555557,
+   "lo": 0.001703550634544943,
+   "hi": 0.0038320420840119904,
+   "count": 23
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.002,
+    "lo": 0.0007780147254709095,
+    "hi": 0.005131434404639974,
+    "count": 4
+   },
+   "groups under 100 rows": {
+    "rate": 0.00475,
+    "lo": 0.0030430560739481576,
+    "hi": 0.0074073073969743684,
+    "count": 19
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.977,
+   "lo": 0.9657233030515149,
+   "hi": 0.9846258356970685,
+   "count": 977
+  },
+  "group_inconclusive": {
+   "rate": 0.285,
+   "lo": 0.2757669519568804,
+   "hi": 0.29441651284329995,
+   "count": 2565
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004666666666666667,
+    "lo": 0.002781888045452732,
+    "hi": 0.007818404593147123,
+    "count": 14
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.1675,
+    "lo": 0.15177478902984282,
+    "hi": 0.1845000941744983,
+    "count": 335
+   },
+   "groups under 100 rows": {
+    "rate": 0.554,
+    "lo": 0.5385509652182817,
+    "hi": 0.5693454111019004,
+    "count": 2216
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 17,
+   "dpd": 3,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7311,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.001,
+   "lo": 0.0001765418290572713,
+   "hi": 0.0056427029601604705,
+   "count": 1
+  },
+  "group_fail": {
+   "rate": 0.00011111111111111112,
+   "lo": 1.9613604178546145e-05,
+   "hi": 0.0006291761301943908,
+   "count": 1
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0019171176005129348,
+    "count": 0
+   },
+   "groups under 100 rows": {
+    "rate": 0.00025,
+    "lo": 4.413136673759807e-05,
+    "hi": 0.0014148674108364198,
+    "count": 1
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.977,
+   "lo": 0.9657233030515149,
+   "hi": 0.9846258356970685,
+   "count": 977
+  },
+  "group_inconclusive": {
+   "rate": 0.28744444444444445,
+   "lo": 0.27818648371532567,
+   "hi": 0.29688378406903876,
+   "count": 2587
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004666666666666667,
+    "lo": 0.002781888045452732,
+    "hi": 0.007818404593147123,
+    "count": 14
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.1695,
+    "lo": 0.15369360664798284,
+    "hi": 0.18657360808595627,
+    "count": 339
+   },
+   "groups under 100 rows": {
+    "rate": 0.5585,
+    "lo": 0.543062413996607,
+    "hi": 0.5738253270169235,
+    "count": 2234
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 1,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "planted",
+  "design": "Adult sex x race sizes (10 groups, 5,747 to 34 rows)",
+  "true_di": 1.0,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7311,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "group_fail": {
+   "rate": 0.0,
+   "lo": -2.710505431213761e-20,
+   "hi": 0.00042666232600093725,
+   "count": 0
+  },
+  "group_fail_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.0,
+    "lo": 1.0842021724855044e-19,
+    "hi": 0.0012788956648046956,
+    "count": 0
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0019171176005129348,
+    "count": 0
+   },
+   "groups under 100 rows": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.000959478516832434,
+    "count": 0
+   }
+  },
+  "any_inconclusive": {
+   "rate": 0.977,
+   "lo": 0.9657233030515149,
+   "hi": 0.9846258356970685,
+   "count": 977
+  },
+  "group_inconclusive": {
+   "rate": 0.28755555555555556,
+   "lo": 0.2782964703556385,
+   "hi": 0.29699592483709797,
+   "count": 2588
+  },
+  "group_inconclusive_by_size": {
+   "groups of 400+ rows": {
+    "rate": 0.004666666666666667,
+    "lo": 0.002781888045452732,
+    "hi": 0.007818404593147123,
+    "count": 14
+   },
+   "groups of 100-399 rows": {
+    "rate": 0.1695,
+    "lo": 0.15369360664798284,
+    "hi": 0.18657360808595627,
+    "count": 339
+   },
+   "groups under 100 rows": {
+    "rate": 0.55875,
+    "lo": 0.543313087517827,
+    "hi": 0.5740741737564451,
+    "count": 2235
+   }
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, Adult sizes, base rate 0.24",
+  "true_di": 1.0,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7312,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.005,
+   "lo": 0.0021375039957652504,
+   "hi": 0.011651125604761368,
+   "count": 5
+  },
+  "any_inconclusive": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_inconclusive": {
+   "rate": 0.37322222222222223,
+   "lo": 0.3632857713782606,
+   "hi": 0.3832668556692876,
+   "count": 3359
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 2,
+   "dpd": 0,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, Adult sizes, base rate 0.24",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7312,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.068,
+   "lo": 0.05399222846448211,
+   "hi": 0.08531421191415932,
+   "count": 68
+  },
+  "any_inconclusive": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_inconclusive": {
+   "rate": 0.366,
+   "lo": 0.3561069113733033,
+   "hi": 0.3760074341300649,
+   "count": 3294
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 66,
+   "dpd": 4,
+   "eod": 4
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, Adult sizes, base rate 0.24",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7312,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.019,
+   "lo": 0.012196787737404147,
+   "hi": 0.029484688702703543,
+   "count": 19
+  },
+  "any_inconclusive": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_inconclusive": {
+   "rate": 0.37166666666666665,
+   "lo": 0.3617393533356361,
+   "hi": 0.38170348999470405,
+   "count": 3345
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 19,
+   "dpd": 1,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, Adult sizes, base rate 0.24",
+  "true_di": 1.0,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7312,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.003826898586390522,
+   "count": 0
+  },
+  "any_inconclusive": {
+   "rate": 0.996,
+   "lo": 0.9897602795701941,
+   "hi": 0.9984434370321067,
+   "count": 996
+  },
+  "group_inconclusive": {
+   "rate": 0.37377777777777776,
+   "lo": 0.36383809030342396,
+   "hi": 0.38382517378598424,
+   "count": 3364
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 0
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, 3,000 + 11 x 110 rows (about 33 positives each)",
+  "true_di": 1.0,
+  "variant": "round-2 rule: 30 labels for every check, per-group 95%",
+  "n_sims": 1000,
+  "seed": 7313,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.023,
+   "lo": 0.015374164302931469,
+   "hi": 0.0342766969484851,
+   "count": 23
+  },
+  "any_inconclusive": {
+   "rate": 0.985,
+   "lo": 0.9753988052083976,
+   "hi": 0.9908891031628037,
+   "count": 985
+  },
+  "group_inconclusive": {
+   "rate": 0.31545454545454543,
+   "lo": 0.3068360608799762,
+   "hi": 0.324201884995217,
+   "count": 3470
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 3,
+   "dpd": 0,
+   "eod": 20
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, 3,000 + 11 x 110 rows (about 33 positives each)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, per-group 95%, no exact guard",
+  "n_sims": 1000,
+  "seed": 7313,
+  "n_boot": 1000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.033,
+   "lo": 0.023592783250793958,
+   "hi": 0.045981540028894805,
+   "count": 33
+  },
+  "any_inconclusive": {
+   "rate": 0.985,
+   "lo": 0.9753988052083976,
+   "hi": 0.9908891031628037,
+   "count": 985
+  },
+  "group_inconclusive": {
+   "rate": 0.31445454545454543,
+   "lo": 0.30584385072035475,
+   "hi": 0.32319479338371887,
+   "count": 3459
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 14,
+   "dpd": 0,
+   "eod": 20
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, 3,000 + 11 x 110 rows (about 33 positives each)",
+  "true_di": 1.0,
+  "variant": "30 labels for EOD only, Bonferroni, no exact guard",
+  "n_sims": 1000,
+  "seed": 7313,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.002,
+   "lo": 0.000548632102457155,
+   "hi": 0.007262958889587807,
+   "count": 2
+  },
+  "any_inconclusive": {
+   "rate": 0.985,
+   "lo": 0.9753988052083976,
+   "hi": 0.9908891031628037,
+   "count": 985
+  },
+  "group_inconclusive": {
+   "rate": 0.31736363636363635,
+   "lo": 0.30873040938171026,
+   "hi": 0.3261243853292568,
+   "count": 3491
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 1,
+   "dpd": 0,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "null",
+  "design": "null, 3,000 + 11 x 110 rows (about 33 positives each)",
+  "true_di": 1.0,
+  "variant": "current: 30 labels for EOD only, Bonferroni, exact guard",
+  "n_sims": 1000,
+  "seed": 7313,
+  "n_boot": 4000,
+  "breach": false,
+  "any_fail": {
+   "rate": 0.001,
+   "lo": 0.0001765418290572713,
+   "hi": 0.0056427029601604705,
+   "count": 1
+  },
+  "any_inconclusive": {
+   "rate": 0.985,
+   "lo": 0.9753988052083976,
+   "hi": 0.9908891031628037,
+   "count": 985
+  },
+  "group_inconclusive": {
+   "rate": 0.31745454545454543,
+   "lo": 0.3088206206691445,
+   "hi": 0.326215928748288,
+   "count": 3492
+  },
+  "confirmed_findings_by_metric": {
+   "dir": 0,
+   "dpd": 0,
+   "eod": 1
+  }
+ },
+ {
+  "kind": "coverage",
+  "design": "2 groups",
+  "group": "01",
+  "metric": "per-group 95% DIR coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.7,
+  "rate": 0.947,
+  "lo": 0.9313250610861062,
+  "hi": 0.9592536915776607,
+  "count": 947
+ },
+ {
+  "kind": "coverage",
+  "design": "2 groups",
+  "group": "01",
+  "metric": "per-group 95% DPD coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.09000000000000002,
+  "rate": 0.95,
+  "lo": 0.9346858639155304,
+  "hi": 0.9618699273567182,
+  "count": 950
+ },
+ {
+  "kind": "coverage",
+  "design": "2 groups",
+  "group": "all",
+  "metric": "corrected intervals cover every group's DIR and DPD",
+  "n_sims": 1000,
+  "seed": 7314,
+  "rate": 0.938,
+  "lo": 0.9213116000993365,
+  "hi": 0.9513360367389853,
+  "count": 938
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "01",
+  "metric": "per-group 95% DIR coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.7000000000000002,
+  "rate": 0.93,
+  "lo": 0.912484997993282,
+  "hi": 0.9442238692224224,
+  "count": 930
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "01",
+  "metric": "per-group 95% DPD coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.1499999999999999,
+  "rate": 0.935,
+  "lo": 0.9179941456177196,
+  "hi": 0.9486764526121207,
+  "count": 935
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "02",
+  "metric": "per-group 95% DIR coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.5499999999999999,
+  "rate": 0.946,
+  "lo": 0.9302075210460795,
+  "hi": 0.9583788854148602,
+  "count": 946
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "02",
+  "metric": "per-group 95% DPD coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.22500000000000003,
+  "rate": 0.945,
+  "lo": 0.9290912862059457,
+  "hi": 0.9575027740521667,
+  "count": 945
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "03",
+  "metric": "per-group 95% DIR coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.4000000000000001,
+  "rate": 0.949,
+  "lo": 0.9335641957120492,
+  "hi": 0.9609992493573721,
+  "count": 949
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "03",
+  "metric": "per-group 95% DPD coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.29999999999999993,
+  "rate": 0.952,
+  "lo": 0.9369335997915913,
+  "hi": 0.9636068838863117,
+  "count": 952
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "04",
+  "metric": "per-group 95% DIR coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.325,
+  "rate": 0.919,
+  "lo": 0.9004424261087147,
+  "hi": 0.9343506328758902,
+  "count": 919
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "04",
+  "metric": "per-group 95% DPD coverage",
+  "n_sims": 1000,
+  "seed": 7314,
+  "true_value": 0.3375,
+  "rate": 0.924,
+  "lo": 0.9059039930034635,
+  "hi": 0.9388507969952776,
+  "count": 924
+ },
+ {
+  "kind": "coverage",
+  "design": "5 groups",
+  "group": "all",
+  "metric": "corrected intervals cover every group's DIR and DPD",
+  "n_sims": 1000,
+  "seed": 7314,
+  "rate": 0.916,
+  "lo": 0.8971745741872942,
+  "hi": 0.931641446188829,
+  "count": 916
+ }
+]

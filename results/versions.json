@@ -1,0 +1,9 @@
+{
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "pandas": "2.3.3",
+ "scikit-learn": "1.9.1",
+ "fairlearn": "0.15.0",
+ "gradio": "5.50.0",
+ "matplotlib": "3.11.2"
+}

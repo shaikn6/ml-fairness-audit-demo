@@ -1,0 +1,23 @@
+# Verdict calibration, round 3. Written at 2026-11-25T10:05:25Z (UTC), before the frozen run below was started.
+# The rule (30 labels for EOD only, Bonferroni over non-reference groups, exact binomial guard on
+# selection-rate breaches, 4,000 draws) was chosen on development seeds 6100-6114 (300 simulations
+# each). Those runs are tuned and are not reported as results.
+# Seeds used earlier and never reused: 42-45 (round-2 rule choice), 142-146 (round-2 table), 6100-6114.
+# Frozen run: python scripts/simulate_calibration.py (N_SIMS 1000, FROZEN_SEED_BASE 7300), seeds in order:
+#   7300-7305  two groups (2,000 + 500 rows), true DI 0.5 0.6 0.7 0.8 0.9 1.0
+#   7306-7311  Adult sex x race test sizes (10 groups, 5,747 to 34 rows), true DI 0.5 0.6 0.7 0.8 0.9 1.0
+#   7312       null, Adult sizes, base rate 0.24
+#   7313       null, 3,000 + 11 x 110 rows
+#   7314       interval coverage
+# Every simulated data set is audited by all four variants in audit/calibration.py VARIANTS.
+# Target fixed now: under the current rule, family-wise false FAIL <= 0.05 in every scenario with
+# true DI >= 0.8, including DI exactly 0.80. Detection rate (power) has no target; it is reported.
+# Pins: numpy 2.4.6, pandas 2.3.3, scikit-learn 1.9.1, scipy 1.17.1, joblib 1.5.2 (python:3.12-slim).
+# Scoring code (sha256  path):
+0cfe907e4d73fd57536028e548e59e18399595a1aafd60f887427f6ced99889e  audit/bias_detector.py
+e41a3017029eb30c13191851c90ceba1b82d8aa66e683f9d89218d78e2f848d5  audit/calibration.py
+e33c3ddceb2d7f946fe02ddda3f41e475420dcb18d0230aaa5f96967d3f53e76  audit/fairness_metrics.py
+090df3489555cbc6b9d318b327c13751dd4dc24d64e72554cee4f72d2debd527  audit/fast_bootstrap.py
+c979fa0792971c7923f53bba2a4ee5daca06c885a11837174df56a67be4fa7a5  scripts/simulate_calibration.py
+# HUB_PROOF uploaded to 9mark9/push10-scratch (dataset) ml-fairness-audit-demo/frozen/calibration_round3.sha256.txt
+# HUB_PROOF commit 30f3f055054ed5bb6ddf568d628b9ce0862492ca at 2026-11-25T10:05:26+00:00 (hub time); uploaded bytes are this file without the HUB_PROOF lines, sha256 ceb746c6deff07bd0228ea78894e1609331f2d048c9dea66ac319969a544200d

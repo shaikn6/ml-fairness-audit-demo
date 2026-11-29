@@ -1,4 +1,5 @@
 """The real UCI Adult path must load, keep its schema, and surface real bias."""
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -39,24 +40,33 @@ def test_intersection_combines_sex_and_race():
 
 
 def test_adult_sex_audit_flags_real_bias():
-    _adult_or_skip()
-    summary, table, _, _ = app.audit_sample("UCI Adult Income (real)", "sex")
-    assert "FAIL" in summary
+    adult = _adult_or_skip()
+    summary, table, _, _ = app.audit_sample("UCI Adult Income (real)", "sex", "none")
+    assert table["N"].sum() == int(np.ceil(0.2 * len(adult)))
+    # The verdict line, not any mention of the word elsewhere in the summary.
+    assert "FAIL —" in summary.splitlines()[0]
+    assert (table["Verdict"] == "FAIL").any()
     female = table[table["Group"] == "Female"].iloc[0]
     # Women fall far below the 4/5ths floor in the raw Adult data.
-    assert float(female["Disparate Impact (95% CI)"].split()[0]) < 0.80
+    assert float(female["Disparate impact vs largest group (CI)"].split()[0]) < 0.80
 
 
 def test_benchmark_improves_disparate_impact():
-    _adult_or_skip()
+    adult = _adult_or_skip()
     md = app.benchmark_sample("UCI Adult Income (real)", "sex")
+    assert f"{int(np.ceil(0.2 * len(adult))):,} held-out rows" in md
     assert "Baseline" in md
     assert "Threshold" in md
-    # Both mitigation rows must raise DIR above the baseline row.
-    rows = [ln for ln in md.splitlines() if ln.startswith("| ") and "↑" not in ln and "---" not in ln]
-    dirs = [float(r.split("|")[2]) for r in rows]
+    # Every row after the baseline must raise DIR above it.
+    rows = [line for line in md.splitlines()
+            if line.startswith("| ") and not line.startswith("| Method |")]
+    assert len(rows) == len(app.MITIGATION_METHODS) + 1
+    dir_cells = [row.split("|")[3].strip() for row in rows]
+    assert all(" [" in cell for cell in dir_cells)
+    dirs = [float(cell.split()[0]) for cell in dir_cells]
+    assert all(0 <= value <= 1 for value in dirs)
     assert dirs[0] < 0.80  # baseline fails
-    assert all(d > dirs[0] for d in dirs[1:])  # every method improves it
+    assert all(d > dirs[0] for d in dirs[1:])
 
 
 def test_benchmark_runs_on_race_and_intersection():
