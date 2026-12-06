@@ -297,6 +297,12 @@ def run_audit(df: pd.DataFrame, attribute: str, label_col: str, mitigation: str 
     if label_col not in df.columns:
         raise gr.Error(f"Label column '{label_col}' not found in data.")
 
+    prep_note = ""
+    if df[attribute].isna().any():
+        n_blank = int(df[attribute].isna().sum())
+        df = df[df[attribute].notna()]
+        prep_note = f"\n\n_Dropped {n_blank:,} row(s) with a blank '{attribute}' before auditing._"
+
     if df[label_col].isna().any():
         n_blank = int(df[label_col].isna().sum())
         raise gr.Error(
@@ -329,6 +335,19 @@ def run_audit(df: pd.DataFrame, attribute: str, label_col: str, mitigation: str 
 
     y_test, pred_test, s_test = y_true[test_idx], y_pred[test_idx], sensitive[test_idx]
     metrics_df, intervals, findings = audit_predictions(y_test, pred_test, s_test, attribute)
+    if int((~metrics_df["is_reference"]).sum()) < 1:
+        raise gr.Error(
+            "After the 20% held-out split, only one group had rows to score, so there is "
+            "nothing to compare. A group is too small to survive the split — provide more "
+            "rows per group, or choose a coarser protected attribute."
+        )
+    dropped = sorted(set(np.unique(sensitive)) - set(np.unique(s_test)))
+    if dropped:
+        prep_note += (
+            "\n\n> ⚠️ Not audited (no rows in the 20% held-out split): "
+            + ", ".join(f"`{g}`" for g in dropped)
+            + ". Their fairness is unverified; provide more rows for them to include them."
+        )
 
     table = _verdict_table(metrics_df, findings, intervals)
     chart = _bar_chart(metrics_df, attribute, findings)
@@ -365,6 +384,7 @@ def run_audit(df: pd.DataFrame, attribute: str, label_col: str, mitigation: str 
         f"\n\n_Computed in {time.perf_counter() - started:.1f} s on this Space's CPU "
         "(sample-dataset results are cached afterwards)._"
     )
+    summary += prep_note
     return summary, table, chart, mitigation_md
 
 
@@ -469,11 +489,11 @@ def audit_upload(file, attribute: str, label_col: str, mitigation: str = "none")
         raise gr.Error("Upload a CSV first, or use the bundled sample dataset.")
     try:
         path = getattr(file, "name", file)
-        df = pd.read_csv(path)
+        df = pd.read_csv(path, nrows=MAX_UPLOAD_ROWS + 1)
     except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as exc:
         raise gr.Error("Could not read this file as a CSV with a header row and data rows.") from exc
     if len(df) > MAX_UPLOAD_ROWS:
-        raise gr.Error(f"Upload at most {MAX_UPLOAD_ROWS:,} rows (this file has {len(df):,}).")
+        raise gr.Error(f"Upload at most {MAX_UPLOAD_ROWS:,} rows; this file has more.")
     attribute = (attribute or "").strip()
     label_col = (label_col or "").strip()
     if not attribute or not label_col:
