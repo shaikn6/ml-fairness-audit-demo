@@ -16,6 +16,7 @@ from pathlib import Path
 import gradio as gr
 import numpy as np
 import pandas as pd
+import matplotlib
 from matplotlib.figure import Figure
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -45,6 +46,10 @@ from audit.real_data import (
     load_adult,
     scorecard_feature_columns,
 )
+
+# Group names like "$0-$10K" are literal text, not LaTeX; without this a "$" in a
+# label makes matplotlib raise a mathtext ParseException and the whole audit fails.
+matplotlib.rcParams["text.parse_math"] = False
 
 # ── Theme ──────────────────────────────────────────────────────────────────
 PASS_COLOR = "#16a34a"
@@ -93,6 +98,12 @@ def _verdict_table(metrics_df: pd.DataFrame, findings, intervals=None) -> pd.Dat
         is_reference = row["is_reference"]
         verdict = "BASELINE" if is_reference else _status(group, row, findings)
         dir_disp = "n/a" if np.isnan(row["dir"]) else f"{row['dir']:.3f}" + _ci(intervals, group, "dir")
+        # TPR needs positive-label rows and FPR needs negative-label rows; a group with
+        # rows of only one label has an undefined equalized-odds gap, so show n/a rather
+        # than a figure built on a rate that defaulted to 0.
+        n_pos = int(row["n_pos"])
+        eod_disp = ("n/a" if n_pos == 0 or n_pos == int(row["n"])
+                    else f"{row['eod']:.3f}" + _ci(intervals, group, "eod"))
         rows.append(
             {
                 "Group": f"{group} (reference)" if is_reference else str(group),
@@ -101,7 +112,7 @@ def _verdict_table(metrics_df: pd.DataFrame, findings, intervals=None) -> pd.Dat
                 "Approval Rate": f"{row['approval_rate']:.3f}",
                 "Disparate impact vs largest group (CI)": dir_disp,
                 "Dem. parity diff vs largest group (CI)": f"{row['dpd']:.3f}" + _ci(intervals, group, "dpd"),
-                "Equalized odds diff vs largest group (CI)": f"{row['eod']:.3f}" + _ci(intervals, group, "eod"),
+                "Equalized odds diff vs largest group (CI)": eod_disp,
                 "Verdict": verdict,
             }
         )
@@ -162,8 +173,17 @@ def _summary_markdown(findings, metrics_df, attribute: str) -> str:
     ]
     n_fail = statuses.count("FAIL")
     n_incl = statuses.count("INCONCLUSIVE")
+    # When the reference group's approval rate is 0 the four-fifths ratio is undefined
+    # (NaN), so an all-metrics-pass is vacuous: the model may simply approve nobody.
+    # Do not certify fairness in that case — say so instead of showing a green PASS.
+    ref_rate = float(metrics_df.loc[metrics_df["is_reference"], "approval_rate"].iloc[0])
+    degenerate = ref_rate == 0
     if n_fail:
         overall, color = "FAIL — potential disparate impact detected", FAIL_COLOR
+    elif degenerate:
+        overall, color = ("INCONCLUSIVE — the reference group's approval rate is 0, so the "
+                          "four-fifths ratio is undefined and fairness cannot be certified "
+                          "(check whether the model is approving anyone)", WARN_COLOR)
     elif n_incl:
         overall, color = "INCONCLUSIVE — threshold breached, but within sampling noise or too few rows to confirm", WARN_COLOR
     else:
@@ -180,11 +200,21 @@ def _summary_markdown(findings, metrics_df, attribute: str) -> str:
         f"High: **{counts['High']}**",
     ]
     if findings:
+        # A group with rows of only one label has an undefined equalized-odds gap; report
+        # n/a instead of the figure the engine built on a rate that defaulted to 0.
+        eod_undefined = {
+            str(g) for g, row in metrics_df.iterrows()
+            if int(row["n_pos"]) == 0 or int(row["n_pos"]) == int(row["n"])
+        }
         lines.append("")
         for f in findings[:6]:
+            if f.metric_name == "Equalized Odds Difference" and f.group in eod_undefined:
+                value = "n/a — equalized-odds gap undefined (the group has rows of only one label)"
+            else:
+                value = f"`{f.metric_value:.3f}` (threshold `{f.threshold}`)"
             lines.append(
                 f"- **[{f.severity.value}] {f.code.value}** — group `{f.group}`: "
-                f"{f.metric_name} = `{f.metric_value:.3f}` (threshold `{f.threshold}`)"
+                f"{f.metric_name} = {value}"
             )
     return "\n".join(lines)
 
