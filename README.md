@@ -449,4 +449,4 @@ python scripts/acs_verify.py --rebuild --dir rebuilt           # rebuild from ce
 
 ---
 
-Source: the Files tab of this Space · Contact: github.com/shaikn6/ml-fairness-audit-demo
+Source: this repository · Contact: github.com/shaikn6/ml-fairness-audit-demo
