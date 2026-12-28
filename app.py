@@ -97,7 +97,15 @@ def _verdict_table(metrics_df: pd.DataFrame, findings, intervals=None) -> pd.Dat
     for group, row in metrics_df.iterrows():
         is_reference = row["is_reference"]
         verdict = "BASELINE" if is_reference else _status(group, row, findings)
-        dir_disp = "n/a" if np.isnan(row["dir"]) else f"{row['dir']:.3f}" + _ci(intervals, group, "dir")
+        if np.isnan(row["dir"]):
+            dir_disp = "n/a"
+        elif int(row["n_pos"]) == 0:
+            # No approvals in this group: the ratio is 0 and its bootstrap CI collapses
+            # to [0.00, 0.00], which is a degeneracy (every resample has zero positives),
+            # not a real confidence interval — so omit the CI and say why.
+            dir_disp = "0.000 (no approvals in group)"
+        else:
+            dir_disp = f"{row['dir']:.3f}" + _ci(intervals, group, "dir")
         # TPR needs positive-label rows and FPR needs negative-label rows; a group with
         # rows of only one label has an undefined equalized-odds gap, so show n/a rather
         # than a figure built on a rate that defaulted to 0.
@@ -505,6 +513,7 @@ def _update_attrs(dataset: str):
 
 
 MAX_UPLOAD_ROWS = 100_000
+MAX_UPLOAD_COLS = 200  # a scorecard needs a handful of columns; cap width to bound memory
 # A protected attribute is a handful of demographic groups. One-hot encoding it in
 # _train_and_predict builds a (rows × groups) matrix, so an ID-like column with
 # thousands of distinct values would exhaust memory and crash the worker; cap it.
@@ -519,6 +528,11 @@ def audit_upload(file, attribute: str, label_col: str, mitigation: str = "none")
         raise gr.Error("Upload a CSV first, or use the bundled sample dataset.")
     try:
         path = getattr(file, "name", file)
+        # Read only the header first so a pathologically wide file is rejected
+        # before pandas materializes every column in memory.
+        ncols = pd.read_csv(path, nrows=0).shape[1]
+        if ncols > MAX_UPLOAD_COLS:
+            raise gr.Error(f"Upload at most {MAX_UPLOAD_COLS} columns; this file has {ncols}.")
         df = pd.read_csv(path, nrows=MAX_UPLOAD_ROWS + 1)
     except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError) as exc:
         raise gr.Error("Could not read this file as a CSV with a header row and data rows.") from exc
